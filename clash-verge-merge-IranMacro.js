@@ -269,7 +269,7 @@ function normalizeProxyNode(rawProxy, nameCounts) {
   const boolKeys = [
     "tls", "udp", "xudp", "skip-cert-verify", "tfo",
     "fast-open", "disable-sni", "reduce-rtt", "mptcp",
-    "packet-addr", "support-x25519mlkem768"
+    "packet-addr"
   ];
   for (let i = 0; i < boolKeys.length; i++) {
     const k = boolKeys[i];
@@ -330,10 +330,17 @@ function normalizeProxyNode(rawProxy, nameCounts) {
         ro["spider-x"] = ro["spider-x"].trim();
         if (!ro["spider-x"]) delete ro["spider-x"];
       }
+      // Move/coerce `support-x25519mlkem768` properly inside `reality-opts`
+      if (ro["support-x25519mlkem768"] !== undefined) {
+        ro["support-x25519mlkem768"] = coerceBoolean(ro["support-x25519mlkem768"]);
+      } else if (p["support-x25519mlkem768"] !== undefined) {
+        ro["support-x25519mlkem768"] = coerceBoolean(p["support-x25519mlkem768"]);
+      }
       p["reality-opts"] = ro;
       p.tls = true;
     }
   }
+  delete p["support-x25519mlkem768"];
 
   // Ensure XUDP for VLESS/VMess UDP relay when neither packet-encoding nor packet-addr is explicitly set
   if ((type === "vless" || type === "vmess") && p.udp && p.xudp === undefined && !p["packet-encoding"] && !p["packet-addr"]) {
@@ -355,30 +362,39 @@ function normalizeProxyNode(rawProxy, nameCounts) {
   }
 
   // Apply uTLS Chrome fingerprint on TCP TLS/REALITY protocols when missing
-  if (TCP_TLS_FINGERPRINT_TYPES.has(type) && (p.tls || p["reality-opts"] || type === "vless" || type === "trojan" || type === "anytls")) {
+  if (TCP_TLS_FINGERPRINT_TYPES.has(type) && (p.tls || p["reality-opts"] || type === "trojan" || type === "anytls")) {
     p["client-fingerprint"] ??= "chrome";
   }
 
   return p;
 }
 
-function buildProxyGroups(config, validProxyNames, providerNames) {
+function buildProxyGroups(config, validProxyNames, providerNames, rawNameToNormalized) {
   const hasNodes = validProxyNames.length > 0;
   const hasProviders = providerNames.length > 0;
   const existingGroups = Array.isArray(config["proxy-groups"]) ? config["proxy-groups"] : [];
 
   if (OVERRIDE_SUBSCRIPTION_GROUPS || existingGroups.length === 0) {
     const primaryMembers = [];
-    if (hasNodes) primaryMembers.push(...validProxyNames);
-    if (ENABLE_AUTO_GROUP && (hasNodes || hasProviders)) primaryMembers.push("AUTO");
-    primaryMembers.push("DIRECT");
+    if (hasNodes) {
+      primaryMembers.push(...validProxyNames);
+      if (ENABLE_AUTO_GROUP) primaryMembers.push("AUTO");
+      primaryMembers.push("DIRECT");
+    }
 
     const proxiesGroup = {
       name: "PROXIES",
-      type: "select",
-      proxies: primaryMembers
+      type: "select"
     };
-    if (!hasNodes && hasProviders) {
+
+    if (hasNodes) {
+      proxiesGroup.proxies = primaryMembers;
+    } else if (!hasProviders) {
+      // Only fall back to DIRECT if there are neither inline nodes nor proxy-providers
+      proxiesGroup.proxies = ["DIRECT"];
+    }
+    // When !hasNodes && hasProviders, omit `proxies` so Mihomo defaults strictly to the 1st provider node (never DIRECT)
+    if (hasProviders) {
       proxiesGroup.use = [...providerNames];
     }
 
@@ -394,7 +410,7 @@ function buildProxyGroups(config, validProxyNames, providerNames) {
         lazy: true
       };
       if (hasNodes) autoGroup.proxies = [...validProxyNames];
-      else autoGroup.use = [...providerNames];
+      if (hasProviders) autoGroup.use = [...providerNames];
       groups.push(autoGroup);
     }
 
@@ -402,6 +418,7 @@ function buildProxyGroups(config, validProxyNames, providerNames) {
       groups.push({
         name: "IRAN-ABROAD",
         type: "select",
+        // IRAN-ABROAD stays on DIRECT by default (while main PROXIES group defaults to node)
         proxies: ["DIRECT", "PROXIES"]
       });
     }
@@ -409,7 +426,7 @@ function buildProxyGroups(config, validProxyNames, providerNames) {
     return { groups, defaultProxyGroup: "PROXIES" };
   }
 
-  // Preserve custom multi-group Clash profiles while guaranteeing manual select default
+  // Preserve custom multi-group Clash profiles while guaranteeing manual node default on main groups
   const validNodeSet = new Set(validProxyNames);
   const groupNameSet = new Set(existingGroups.map(g => g?.name).filter(Boolean));
   const groups = [];
@@ -418,17 +435,60 @@ function buildProxyGroups(config, validProxyNames, providerNames) {
     const g = existingGroups[i];
     if (!g || !g.name) continue;
     const clone = { ...g };
+    const usesProviders = (Array.isArray(clone.use) && clone.use.length > 0) || Boolean(clone["include-all"]) || Boolean(clone["include-all-proxies"]) || Boolean(clone["include-all-providers"]);
 
     if (Array.isArray(clone.proxies)) {
-      const cleaned = clone.proxies.filter(m =>
-        m === "DIRECT" || m === "REJECT" || validNodeSet.has(m) || groupNameSet.has(m)
-      );
-      if (clone.type === "select" && cleaned.length > 1 && AUTO_NAME_REGEX.test(cleaned[0])) {
-        const nonAuto = cleaned.filter(m => !AUTO_NAME_REGEX.test(m));
-        const autoOnly = cleaned.filter(m => AUTO_NAME_REGEX.test(m));
-        clone.proxies = [...nonAuto, ...autoOnly];
+      const mapped = [];
+      const seenMembers = new Set();
+
+      for (let j = 0; j < clone.proxies.length; j++) {
+        let member = clone.proxies[j];
+        if (typeof member !== "string") continue;
+
+        if (!BUILTIN_RULE_TARGETS.has(member) && !validNodeSet.has(member) && !groupNameSet.has(member)) {
+          const resolved = rawNameToNormalized.get(member) ?? rawNameToNormalized.get(member.trim());
+          if (resolved) member = resolved;
+          else continue;
+        }
+
+        if (!seenMembers.has(member)) {
+          seenMembers.add(member);
+          mapped.push(member);
+        }
+      }
+
+      const lowerGroupName = clone.name.toLowerCase();
+      const isDirectOrRejectOrAbroadGroup = lowerGroupName === "reject" || lowerGroupName.includes("direct") || clone.name === "IRAN-ABROAD";
+
+      if (clone.type === "select" && !isDirectOrRejectOrAbroadGroup && mapped.length > 0) {
+        // Always place actual proxy/sub-groups first, then AUTO, then builtin DIRECT/REJECT last
+        const regularMembers = [];
+        const autoMembers = [];
+        const builtinMembers = [];
+
+        for (let j = 0; j < mapped.length; j++) {
+          const m = mapped[j];
+          if (BUILTIN_RULE_TARGETS.has(m)) builtinMembers.push(m);
+          else if (AUTO_NAME_REGEX.test(m)) autoMembers.push(m);
+          else regularMembers.push(m);
+        }
+
+        const reordered = [...regularMembers, ...autoMembers, ...builtinMembers];
+        if (reordered.length > 0 && !BUILTIN_RULE_TARGETS.has(reordered[0])) {
+          clone.proxies = reordered;
+        } else if (usesProviders) {
+          delete clone.proxies;
+        } else if (hasNodes) {
+          clone.proxies = [...validProxyNames, "DIRECT"];
+        } else {
+          clone.proxies = reordered;
+        }
+      } else if (mapped.length > 0) {
+        clone.proxies = mapped;
+      } else if (usesProviders) {
+        delete clone.proxies;
       } else {
-        clone.proxies = cleaned.length > 0 ? cleaned : (hasNodes ? [...validProxyNames, "DIRECT"] : ["DIRECT"]);
+        clone.proxies = hasNodes ? [...validProxyNames, "DIRECT"] : ["DIRECT"];
       }
     }
     groups.push(clone);
@@ -451,19 +511,29 @@ function buildProxyGroups(config, validProxyNames, providerNames) {
     defaultProxyGroup = "PROXIES";
     const fallbackGroup = {
       name: "PROXIES",
-      type: "select",
-      proxies: hasNodes ? [...validProxyNames, "DIRECT"] : ["DIRECT"]
+      type: "select"
     };
-    if (!hasNodes && hasProviders) fallbackGroup.use = [...providerNames];
+    if (hasNodes) {
+      fallbackGroup.proxies = [...validProxyNames, "DIRECT"];
+    } else if (!hasProviders) {
+      fallbackGroup.proxies = ["DIRECT"];
+    }
+    if (hasProviders) fallbackGroup.use = [...providerNames];
     groups.unshift(fallbackGroup);
   }
 
-  if (ENABLE_IRAN_DIRECT && ENABLE_IRAN_ABROAD && !groups.some(g => g.name === "IRAN-ABROAD")) {
-    groups.push({
-      name: "IRAN-ABROAD",
-      type: "select",
-      proxies: ["DIRECT", defaultProxyGroup]
-    });
+  if (ENABLE_IRAN_DIRECT && ENABLE_IRAN_ABROAD) {
+    const existingAbroad = groups.find(g => g.name === "IRAN-ABROAD");
+    if (!existingAbroad) {
+      groups.push({
+        name: "IRAN-ABROAD",
+        type: "select",
+        proxies: ["DIRECT", defaultProxyGroup]
+      });
+    } else if (Array.isArray(existingAbroad.proxies) && existingAbroad.proxies[0] !== "DIRECT") {
+      const rest = existingAbroad.proxies.filter(m => m !== "DIRECT");
+      existingAbroad.proxies = ["DIRECT", ...(rest.length > 0 ? rest : [defaultProxyGroup])];
+    }
   }
 
   return { groups, defaultProxyGroup };
@@ -487,8 +557,9 @@ function splitTopLevelRule(rule) {
 }
 
 function sanitizeUserRules(rawRules, validTargets, ruleProviders, defaultProxyGroup, seenRules) {
-  const sanitized = [];
-  if (!Array.isArray(rawRules)) return sanitized;
+  const userDirectRules = [];
+  const userOtherRules = [];
+  if (!Array.isArray(rawRules)) return { userDirectRules, userOtherRules };
 
   for (let i = 0, len = rawRules.length; i < len; i++) {
     const raw = rawRules[i];
@@ -502,13 +573,12 @@ function sanitizeUserRules(rawRules, validTargets, ruleProviders, defaultProxyGr
 
     const ruleType = parts[0].toUpperCase();
 
-    // Never preserve subscription MATCH rules (prevents hidden routing to AUTO)
+    // Never preserve subscription MATCH rules (prevents hidden routing to AUTO or DIRECT)
     if (ruleType === "MATCH") continue;
 
-    // With geodata-mode disabled, drop subscription GEOSITE / non-private GEOIP rules when overriding
-    if (OVERRIDE_SUBSCRIPTION_GROUPS) {
-      if (ruleType === "GEOSITE") continue;
-      if (ruleType === "GEOIP" && parts[1].toLowerCase() !== "private") continue;
+    // With geodata-mode disabled, drop subscription GEOSITE / GEOIP rules when overriding
+    if (OVERRIDE_SUBSCRIPTION_GROUPS && (ruleType === "GEOSITE" || ruleType === "GEOIP")) {
+      continue;
     }
 
     if (parts.length < 3) continue;
@@ -518,8 +588,8 @@ function sanitizeUserRules(rawRules, validTargets, ruleProviders, defaultProxyGr
       continue;
     }
 
-    // Remap stale or unknown subscription group targets to primary manual group
-    if (!validTargets.has(parts[2])) {
+    // Remap stale or unknown subscription group targets to primary manual group (preserve SUB-RULE target name)
+    if (ruleType !== "SUB-RULE" && !validTargets.has(parts[2])) {
       parts[2] = defaultProxyGroup;
     }
 
@@ -531,28 +601,32 @@ function sanitizeUserRules(rawRules, validTargets, ruleProviders, defaultProxyGr
     const formatted = parts.join(",");
     if (!seenRules.has(formatted)) {
       seenRules.add(formatted);
-      sanitized.push(formatted);
+      if (parts[2] === "DIRECT") {
+        userDirectRules.push(formatted);
+      } else {
+        userOtherRules.push(formatted);
+      }
     }
   }
 
-  return sanitized;
+  return { userDirectRules, userOtherRules };
 }
 
 // ==============================================================================
 // 3. ZERO-COST COMPILATION (PRE-BUILDING RULES & PROVIDERS AT SCRIPT LOAD)
 // ==============================================================================
 
-const BASE_RULE_PROVIDERS = Object.create(null);
+const BASE_RULE_PROVIDERS = {};
 const STATIC_RULES_STAGE1 = []; // Local networks, Threat Intel, Content, Native Ads
-const STATIC_RULES_STAGE2 = []; // Domestic whitelist, Iran Modular rules & QUIC block for foreign traffic
+const STATIC_RULES_STAGE2 = []; // Domestic whitelist & Iran Modular rules
 
 const BASE_SNIFFER_SKIP_DOMAINS = [
   "Mijia Cloud", "+.push.apple.com", "+.apple.com",
-  "+.lan", "+.local", "+.home.arpa", "+.ir"
+  "+.lan", "+.local", "+.home.arpa"
 ];
 
 const BASE_FAKE_IP_FILTER = [
-  "+.ir", "+.lan", "+.local", "+.home.arpa",
+  "+.lan", "+.local", "+.home.arpa",
   "captive.apple.com", "+.connectivitycheck.gstatic.com",
   "detectportal.firefox.com", "+.msftconnecttest.com", "+.msftncsi.com",
   "time.apple.com", "time.google.com", "time.windows.com", "time.nist.gov",
@@ -563,25 +637,39 @@ const BASE_FAKE_IP_FILTER = [
   "location.services.mozilla.com"
 ];
 
-const BASE_NS_POLICY = Object.create(null);
-BASE_NS_POLICY["+.ir"] = PURE_DOMESTIC_RESOLVERS;
-BASE_NS_POLICY["supl.google.com"] = PURE_DOMESTIC_RESOLVERS;
-BASE_NS_POLICY["+.supl.google.com"] = PURE_DOMESTIC_RESOLVERS;
+const BASE_NS_POLICY = {};
+BASE_NS_POLICY["supl.google.com"] = [...PURE_DOMESTIC_RESOLVERS];
+BASE_NS_POLICY["+.supl.google.com"] = [...PURE_DOMESTIC_RESOLVERS];
 
-for (let i = 0; i < EMERGENCY_MANUAL_DOMAINS.length; i++) {
-  const d = EMERGENCY_MANUAL_DOMAINS[i];
-  BASE_SNIFFER_SKIP_DOMAINS.push(`+.${d}`);
-  BASE_FAKE_IP_FILTER.push(`+.${d}`);
-  BASE_NS_POLICY[`+.${d}`] = PURE_DOMESTIC_RESOLVERS;
+if (ENABLE_IRAN_DIRECT) {
+  BASE_SNIFFER_SKIP_DOMAINS.push("+.ir");
+  BASE_FAKE_IP_FILTER.push("+.ir");
+  BASE_NS_POLICY["+.ir"] = [...PURE_DOMESTIC_RESOLVERS];
+
+  for (let i = 0; i < EMERGENCY_MANUAL_DOMAINS.length; i++) {
+    const d = EMERGENCY_MANUAL_DOMAINS[i];
+    BASE_SNIFFER_SKIP_DOMAINS.push(`+.${d}`);
+    BASE_FAKE_IP_FILTER.push(`+.${d}`);
+    BASE_NS_POLICY[`+.${d}`] = [...PURE_DOMESTIC_RESOLVERS];
+  }
 }
 
 // ------------------------------------------------------------------------------
 // Compile Static Pipeline (Stage 1)
 // ------------------------------------------------------------------------------
 
-// 1. Essential Local Network, GPS/SUPL (7275) & P2P Bypass (Direct)
+// 1. Essential Local/Private Networks (Zero-MMDB), GPS/SUPL (7275) & P2P Bypass (Direct)
 STATIC_RULES_STAGE1.push(
-  "GEOIP,private,DIRECT,no-resolve",
+  "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve",
+  "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
+  "IP-CIDR,169.254.0.0/16,DIRECT,no-resolve",
+  "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve",
+  "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve",
+  "IP-CIDR,100.64.0.0/10,DIRECT,no-resolve",
+  "IP-CIDR,224.0.0.0/4,DIRECT,no-resolve",
+  "IP-CIDR6,fe80::/10,DIRECT,no-resolve",
+  "IP-CIDR6,fc00::/7,DIRECT,no-resolve",
+  "IP-CIDR6,::1/128,DIRECT,no-resolve",
   "DST-PORT,7275,DIRECT",
   "DST-PORT,6881-6889,DIRECT",
   "DST-PORT,51413,DIRECT"
@@ -626,6 +714,8 @@ if (ENABLE_IRAN_DIRECT) {
   compileFeed(true, "iran-app-exceptions", "classical", "text", `${IRAN_RULES_BASE_URL}iran-app-exceptions.txt`, STANDARD_INTERVAL, "DIRECT", false);
   if (ENABLE_MODULAR_APPS && BYPASS_ADBLOCK_FOR_IRAN_APPS) {
     compileFeed(true, "iran-all-apps", "classical", "text", `${IRAN_RULES_BASE_URL}iran-all-apps.txt`, STANDARD_INTERVAL, "DIRECT", false);
+    BASE_FAKE_IP_FILTER.push("rule-set:iran-all-apps");
+    BASE_NS_POLICY["rule-set:iran-all-apps"] = [...PURE_DOMESTIC_RESOLVERS];
   }
 }
 
@@ -651,17 +741,18 @@ compileFeed(ENABLE_TRACKER_TIKTOK_EXT, "hagezi-native-tiktok-ext", "domain", "mr
 // Compile Post-Waze Domestic Whitelist Pipeline (Stage 2)
 // ------------------------------------------------------------------------------
 
-// 8. Manual Zero-Delay Domestic Whitelist
-for (let i = 0; i < EMERGENCY_MANUAL_DOMAINS.length; i++) {
-  STATIC_RULES_STAGE2.push(`DOMAIN-SUFFIX,${EMERGENCY_MANUAL_DOMAINS[i]},DIRECT`);
-}
-STATIC_RULES_STAGE2.push("DOMAIN-SUFFIX,ir,DIRECT");
-
-// 9. Iran Modular Direct & Abroad Routing (Disjoint / Zero-Overlap)
+// 8 & 9. Iran Modular Direct & Abroad Routing (Disjoint / Zero-Overlap)
 if (ENABLE_IRAN_DIRECT) {
+  for (let i = 0; i < EMERGENCY_MANUAL_DOMAINS.length; i++) {
+    STATIC_RULES_STAGE2.push(`DOMAIN-SUFFIX,${EMERGENCY_MANUAL_DOMAINS[i]},DIRECT`);
+  }
+  STATIC_RULES_STAGE2.push("DOMAIN-SUFFIX,ir,DIRECT");
+
   if (ENABLE_MODULAR_APPS && !BYPASS_ADBLOCK_FOR_IRAN_APPS) {
     BASE_RULE_PROVIDERS["iran-all-apps"] = makeProvider("iran-all-apps", "classical", "text", `${IRAN_RULES_BASE_URL}iran-all-apps.txt`, STANDARD_INTERVAL);
     STATIC_RULES_STAGE2.push("RULE-SET,iran-all-apps,DIRECT");
+    BASE_FAKE_IP_FILTER.push("rule-set:iran-all-apps");
+    BASE_NS_POLICY["rule-set:iran-all-apps"] = [...PURE_DOMESTIC_RESOLVERS];
   }
 
   const IRAN_DOMAINS = [
@@ -681,10 +772,10 @@ if (ENABLE_IRAN_DIRECT) {
 
     // Prevent Fake-IP (198.18.x.x) & enforce domestic DNS only for enabled modular domain providers
     BASE_FAKE_IP_FILTER.push(`rule-set:${name}`);
-    BASE_NS_POLICY[`rule-set:${name}`] = PURE_DOMESTIC_RESOLVERS;
+    BASE_NS_POLICY[`rule-set:${name}`] = [...PURE_DOMESTIC_RESOLVERS];
   }
 
-  // Register Abroad-Hosted Iranian Services Provider (Smart Routing to IRAN-ABROAD)
+  // Register Abroad-Hosted Iranian Services Provider (Smart Routing to IRAN-ABROAD, defaulted to DIRECT)
   if (ENABLE_IRAN_ABROAD) {
     BASE_RULE_PROVIDERS["iran-domains-abroad"] = makeProvider("iran-domains-abroad", "domain", "mrs", `${IRAN_RULES_BASE_URL}iran-domains-abroad.mrs`, STANDARD_INTERVAL);
     STATIC_RULES_STAGE2.push("RULE-SET,iran-domains-abroad,IRAN-ABROAD");
@@ -702,13 +793,16 @@ if (ENABLE_IRAN_DIRECT) {
   STATIC_RULES_STAGE2.push("RULE-SET,iran-asn,DIRECT,no-resolve");
 }
 
-// 10. QUIC Blocking placed AFTER domestic rules so Iranian apps/sites keep full UDP/QUIC support
-if (ENABLE_QUIC_BLOCK) {
-  STATIC_RULES_STAGE2.push("AND,((NETWORK,UDP),(DST-PORT,443)),REJECT");
-}
+const QUIC_BLOCK_RULES = ENABLE_QUIC_BLOCK
+  ? ["AND,((NETWORK,UDP),(DST-PORT,443)),REJECT"]
+  : [];
 
 // Pre-create the Set of base rules for O(1) deduplication against user rules
-const PRECOMPILED_BASE_RULES_SET = new Set([...STATIC_RULES_STAGE1, ...STATIC_RULES_STAGE2]);
+const PRECOMPILED_BASE_RULES_SET = new Set([
+  ...STATIC_RULES_STAGE1,
+  ...STATIC_RULES_STAGE2,
+  ...QUIC_BLOCK_RULES
+]);
 
 // ==============================================================================
 // 4. MAIN RUNTIME PIPELINE
@@ -721,14 +815,23 @@ function main(config, profileName) {
   const normalizedProxies = [];
   const validProxyNames = [];
   const nameCounts = new Map();
+  const rawNameToNormalized = new Map();
 
   if (Array.isArray(config.proxies)) {
     const raw = config.proxies;
     for (let i = 0, len = raw.length; i < len; i++) {
+      const origName = typeof raw[i]?.name === "string" ? raw[i].name : "";
       const normalized = normalizeProxyNode(raw[i], nameCounts);
       if (!normalized) continue;
       normalizedProxies.push(normalized);
       validProxyNames.push(normalized.name);
+      if (origName && !rawNameToNormalized.has(origName)) {
+        rawNameToNormalized.set(origName, normalized.name);
+      }
+      const trimmedOrig = origName.trim();
+      if (trimmedOrig && !rawNameToNormalized.has(trimmedOrig)) {
+        rawNameToNormalized.set(trimmedOrig, normalized.name);
+      }
     }
   }
   config.proxies = normalizedProxies;
@@ -738,13 +841,20 @@ function main(config, profileName) {
     : [];
 
   // --------------------------------------------------------------------------
-  // [2] Deterministic Proxy-Group Builder (Nodes First, NO AUTO Hijack)
+  // [2] Deterministic Proxy-Group Builder (Main on Node, IRAN-ABROAD on DIRECT)
   // --------------------------------------------------------------------------
-  const { groups, defaultProxyGroup } = buildProxyGroups(config, validProxyNames, providerNames);
+  const { groups, defaultProxyGroup } = buildProxyGroups(
+    config,
+    validProxyNames,
+    providerNames,
+    rawNameToNormalized
+  );
   config["proxy-groups"] = groups;
 
-  // Core System Kernel Settings
-  config.mode ??= "rule";
+  // Core System Kernel Settings (Never start in `direct` mode)
+  if (!config.mode || String(config.mode).trim().toLowerCase() === "direct") {
+    config.mode = "rule";
+  }
   config["tcp-concurrent"] = true;
   config["unified-delay"] = true;
   config["find-process-mode"] = "strict";
@@ -783,7 +893,7 @@ function main(config, profileName) {
   };
 
   if (ENABLE_SAFE_SEARCH) {
-    config.hosts = Object.assign(config.hosts ?? {}, FROZEN_HOSTS);
+    config.hosts = Object.assign({}, config.hosts ?? {}, FROZEN_HOSTS);
   }
 
   // --------------------------------------------------------------------------
@@ -806,13 +916,13 @@ function main(config, profileName) {
   delete dns.fallback;
   delete dns["fallback-filter"];
 
-  dns["default-nameserver"] = PURE_BOOTSTRAP_DNS_IPS;
-  dns["proxy-server-nameserver"] = PURE_DOMESTIC_RESOLVERS;
-  dns["direct-nameserver"] = PURE_DOMESTIC_RESOLVERS;
+  dns["default-nameserver"] = [...PURE_BOOTSTRAP_DNS_IPS];
+  dns["proxy-server-nameserver"] = [...PURE_DOMESTIC_RESOLVERS];
+  dns["direct-nameserver"] = [...PURE_DOMESTIC_RESOLVERS];
   dns["fake-ip-filter"] = [...BASE_FAKE_IP_FILTER];
   dns.nameserver = DOH_ENDPOINTS.map(url => `${url}#${defaultProxyGroup}`);
 
-  const cleanPolicy = Object.create(null);
+  const cleanPolicy = {};
   if (dns["nameserver-policy"] && typeof dns["nameserver-policy"] === "object") {
     for (const [k, v] of Object.entries(dns["nameserver-policy"])) {
       if (/(?:geosite|rule-set):[^,]*(?:cn|china|ru|russia)/i.test(k)) continue;
@@ -822,8 +932,11 @@ function main(config, profileName) {
   }
   dns["nameserver-policy"] = Object.assign(cleanPolicy, BASE_NS_POLICY);
 
-  // Merge Rule Providers
-  const mergedRuleProviders = Object.assign({}, BASE_RULE_PROVIDERS, config["rule-providers"]);
+  // Merge Rule Providers (BASE_RULE_PROVIDERS takes precedence over subscription overrides)
+  const existingProviders = config["rule-providers"] && typeof config["rule-providers"] === "object"
+    ? config["rule-providers"]
+    : {};
+  const mergedRuleProviders = Object.assign({}, existingProviders, BASE_RULE_PROVIDERS);
   config["rule-providers"] = mergedRuleProviders;
 
   // --------------------------------------------------------------------------
@@ -838,7 +951,7 @@ function main(config, profileName) {
   seenRules.add(`DOMAIN-SUFFIX,waze.com,${defaultProxyGroup}`);
   seenRules.add(`DOMAIN-KEYWORD,waze,${defaultProxyGroup}`);
 
-  const userSanitizedRules = sanitizeUserRules(
+  const { userDirectRules, userOtherRules } = sanitizeUserRules(
     config.rules,
     validTargets,
     mergedRuleProviders,
@@ -853,14 +966,17 @@ function main(config, profileName) {
     if (d) sanctionOverrideRules.push(`DOMAIN-SUFFIX,${d},${defaultProxyGroup}`);
   }
 
-  // Final Assembly: Stage 1 (Security/Ads) -> Sanctions Override -> Waze -> Stage 2 (Modular Direct/Abroad + QUIC Block) -> User Rules -> Deterministic Match
+  // Final Assembly:
+  // Stage 1 (Private/Security/Ads) -> Sanctions Override -> Waze -> Stage 2 (Modular Direct/Abroad) -> User Direct Rules -> QUIC Block -> User Other Rules -> Deterministic Match
   config.rules = [
     ...STATIC_RULES_STAGE1,
     ...sanctionOverrideRules,
     `DOMAIN-SUFFIX,waze.com,${defaultProxyGroup}`,
     `DOMAIN-KEYWORD,waze,${defaultProxyGroup}`,
     ...STATIC_RULES_STAGE2,
-    ...userSanitizedRules,
+    ...userDirectRules,
+    ...QUIC_BLOCK_RULES,
+    ...userOtherRules,
     `MATCH,${defaultProxyGroup}`
   ];
 
