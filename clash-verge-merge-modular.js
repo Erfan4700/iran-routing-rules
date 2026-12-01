@@ -418,8 +418,7 @@ function buildProxyGroups(config, validProxyNames, providerNames, rawNameToNorma
       groups.push({
         name: "IRAN-ABROAD",
         type: "select",
-        // Always default to node group (PROXIES) instead of DIRECT
-        proxies: ["PROXIES", "DIRECT"]
+        proxies: ["DIRECT", "PROXIES"]
       });
     }
 
