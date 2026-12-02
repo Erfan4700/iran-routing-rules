@@ -3,4 +3,7 @@ com.bmelat.mobile # بانک دیجیتال دیما (ملت)
 com.tosan.dara.mehriran
 com.rahand.qbank
 
+app.rbmain.a
+com.linkulu
+
 # Shad.exe
