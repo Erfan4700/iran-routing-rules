@@ -1,5 +1,5 @@
 // ==============================================================================
-// 0. USER CONTROL PANEL (MODULAR - Hardened v4)
+// 0. USER CONTROL PANEL (MODULAR - Hardened v4.1 Client-Safe)
 // ==============================================================================
 
 // --- PROXY & V2RAYNG SUBSCRIPTION ENGINE ---
@@ -10,7 +10,10 @@ const DOWNLOAD_RULESETS_VIA_PROXY = false; // [Optional] Set true to route rule-
 const GITHUB_MIRROR_PREFIX = "";           // [Optional] Prefix for GitHub URLs if direct GitHub is throttled (e.g. "https://ghfast.top/")
 
 // --- CORE SYSTEM SWITCHES ---
-const ENABLE_IPV6 = false;              // [Recommended: false] Consistent IPv6 toggle for core & DNS
+// Note: Top-level client-managed keys (`mode`, `ipv6`, `unified-delay`) are intentionally left to GUI Client Settings
+// to prevent Discard warnings/conflicts in Clash Verge Rev, Clash Party, and FlClash.
+// Meanwhile, `dns.ipv6` is explicitly guarded below so dirty subscriptions cannot leak `dns.ipv6: true` into Mihomo.
+const ENABLE_DNS_IPV6 = false;          // [Recommended: false] Prevents subscription `dns.ipv6: true` / AAAA leaks with IPv4-only Fake-IP
 const ENABLE_SAFE_SEARCH = false;       // [Optional] Enforce SafeSearch on Google & Bing
 const ENABLE_QUIC_BLOCK = true;         // [Recommended] Force TCP fallback for foreign/proxy UDP-443 traffic
 
@@ -1175,13 +1178,8 @@ function main(config, profileName) {
     }
   }
 
-  // Core System Kernel Settings (Never start in `direct` mode)
-  if (!config.mode || String(config.mode).trim().toLowerCase() === "direct") {
-    config.mode = "rule";
-  }
-  config.ipv6 = ENABLE_IPV6;
+  // Core System Kernel Settings (Client-managed keys like `mode`, `ipv6`, `unified-delay` are left to GUI Settings)
   config["tcp-concurrent"] = true;
-  config["unified-delay"] = true;
   config["find-process-mode"] = "strict";
 
   delete config["global-client-fingerprint"];
@@ -1265,9 +1263,12 @@ function main(config, profileName) {
   dns["direct-nameserver-follow-policy"] = true;
   dns["use-system-hosts"] = true;
   dns["use-hosts"] = true;
-  dns.ipv6 = ENABLE_IPV6;
+  dns.ipv6 = ENABLE_DNS_IPV6; // Guard against subscription `dns.ipv6: true` without touching client-managed `config.ipv6`
   dns["prefer-h3"] = false;
 
+  if (!ENABLE_DNS_IPV6) {
+    delete dns["fake-ip-range6"];
+  }
   delete dns["cache-size"];
   delete dns.fallback;
   delete dns["fallback-filter"];
