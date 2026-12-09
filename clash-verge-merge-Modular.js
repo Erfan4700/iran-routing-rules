@@ -1001,16 +1001,12 @@ compileFeed(ENABLE_URL_SHORTENER, "hagezi-urlshortener", "domain", "mrs", `${HAG
 // 4. Standalone Anti-Piracy
 compileFeed(ENABLE_ANTI_PIRACY, "hagezi-antipiracy", "domain", "mrs", `${HAGEZI_RAW_URL}HageziAntiPiracy.mrs`, STANDARD_INTERVAL, "REJECT", false);
 
-// 5. Iranian App Exceptions & Optional Pre-Adblock App Bypass
+// 5. Iranian App Exceptions & Optional Pre-Adblock App Bypass (Process-level routing; metrix.ir DNS already handled by +.ir)
 if (ENABLE_IRAN_DIRECT) {
   compileFeed(true, "iran-app-exceptions", "classical", "text", `${IRAN_RULES_BASE_URL}iran-app-exceptions.txt`, STANDARD_INTERVAL, "DIRECT", false);
-  BASE_FAKE_IP_FILTER.push("rule-set:iran-app-exceptions");
-  BASE_NS_POLICY["rule-set:iran-app-exceptions"] = [...PURE_DOMESTIC_RESOLVERS];
 
   if (ENABLE_MODULAR_APPS && BYPASS_ADBLOCK_FOR_IRAN_APPS) {
     compileFeed(true, "iran-all-apps", "classical", "text", `${IRAN_RULES_BASE_URL}iran-all-apps.txt`, STANDARD_INTERVAL, "DIRECT", false);
-    BASE_FAKE_IP_FILTER.push("rule-set:iran-all-apps");
-    BASE_NS_POLICY["rule-set:iran-all-apps"] = [...PURE_DOMESTIC_RESOLVERS];
   }
 }
 
@@ -1053,8 +1049,6 @@ if (ENABLE_IRAN_DIRECT) {
   if (ENABLE_MODULAR_APPS && !BYPASS_ADBLOCK_FOR_IRAN_APPS) {
     BASE_RULE_PROVIDERS["iran-all-apps"] = makeProvider("iran-all-apps", "classical", "text", `${IRAN_RULES_BASE_URL}iran-all-apps.txt`, STANDARD_INTERVAL);
     STATIC_RULES_STAGE2.push("RULE-SET,iran-all-apps,DIRECT");
-    BASE_FAKE_IP_FILTER.push("rule-set:iran-all-apps");
-    BASE_NS_POLICY["rule-set:iran-all-apps"] = [...PURE_DOMESTIC_RESOLVERS];
   }
 
   const IRAN_DOMAINS = [
