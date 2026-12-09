@@ -7,6 +7,7 @@ const OVERRIDE_SUBSCRIPTION_GROUPS = true; // [Recommended] Cleanly rebuild grou
 const ENABLE_AUTO_GROUP = false;           // [Recommended: false] Keep default & switching strictly manual on nodes (set true to append AUTO at the end)
 const ENABLE_REALITY_MLKEM768 = false;     // [Optional] Force support-x25519mlkem768 on REALITY nodes if omitted by links (Required by Xray v26.9.8+)
 const DOWNLOAD_RULESETS_VIA_PROXY = false; // [Optional] Set true to route rule-provider GitHub downloads through defaultProxyGroup instead of DIRECT
+const USE_JSDELIVR_CDN = false;            // [Optional] Set true to fetch Iran & GeoLite2-ASN rulesets via jsDelivr CDN (@release) if GitHub Releases are throttled
 const GITHUB_MIRROR_PREFIX = "";           // [Optional] Prefix for GitHub URLs if direct GitHub is throttled (e.g. "https://ghfast.top/")
 
 // --- CORE SYSTEM SWITCHES ---
@@ -96,9 +97,13 @@ const STANDARD_INTERVAL = 96 * 3600;    // 96 Hours update interval for general 
 // 1. DATASETS & STATIC ASSETS (PRE-LOADED IN ENGINE MEMORY)
 // ==============================================================================
 
-const IRAN_RULES_BASE_URL = "https://github.com/Erfan4700/iran-routing-rules/releases/download/latest/";
+const IRAN_RULES_BASE_URL = USE_JSDELIVR_CDN
+  ? "https://cdn.jsdelivr.net/gh/Erfan4700/iran-routing-rules@release/"
+  : "https://github.com/Erfan4700/iran-routing-rules/releases/download/latest/";
 const HAGEZI_RAW_URL = "https://github.com/Erfan4700/HaGeZi_BlockLists_Compiled_format/releases/download/latest/";
-const GEO_ASN_MMDB_URL = "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb";
+const GEO_ASN_MMDB_URL = USE_JSDELIVR_CDN
+  ? "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb"
+  : "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb";
 
 const HAGEZI_TIERS_MAP = Object.freeze({
   light: "HageziLight",
@@ -114,8 +119,8 @@ const HAGEZI_TIERS_MAP = Object.freeze({
 const tierKey = String(HAGEZI_TIER ?? "proplus").trim().toLowerCase();
 const SELECTED_HAGEZI_NAME = HAGEZI_TIERS_MAP[tierKey] ?? "HageziProPlus";
 
-// Strip foreign CN/RU rules inherited from generic templates (NO node-name regex filtering)
-const JUNK_RULES_REGEX = /(?:GEOIP|GEOSITE|RULE-SET),[^,\n]*(?<![a-z0-9])(?:CN|CHINA|RU|RUSSIA)(?![a-z0-9])/i;
+// Strip foreign CN/RU rules inherited from generic templates (lookbehind-free for maximum JS engine compatibility)
+const JUNK_RULES_REGEX = /(?:GEOIP|GEOSITE|RULE-SET),(?:[^,\n]*[^a-z0-9,\n])?(?:CN|CHINA|RU|RUSSIA)(?:[^a-z0-9\n]|$)/i;
 const LOGIC_GEO_RULE_REGEX = /\(\s*(?:GEOIP|GEOSITE)\s*,/i;
 const PROXY_SELECT_KEYWORD_REGEX = /proxy|proxies|select|default|manual|nodes|نهایی|اینترنت|دستی|انتخاب|🚀/i;
 const AUTO_NAME_REGEX = /auto|url-test|fastest|latency|خودکار|♻️|⚡/i;
@@ -186,6 +191,7 @@ const DOH_ENDPOINTS = Object.freeze([
 const isPlainObject = (val) => val !== null && typeof val === "object" && !Array.isArray(val);
 
 const withMirror = (url) => {
+  if (url.startsWith("https://cdn.jsdelivr.net/")) return url;
   const prefix = typeof GITHUB_MIRROR_PREFIX === "string" ? GITHUB_MIRROR_PREFIX.trim() : "";
   if (!prefix) return url;
   const normalizedPrefix = prefix.endsWith("/") ? prefix : `${prefix}/`;
