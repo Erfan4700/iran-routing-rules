@@ -54,7 +54,6 @@
 124shop.com
 12exir.com
 12kala.com
-144tehranpharmacy.com
 147upload.loxblog.com
 14bazikon.com
 14leather.com
@@ -99,6 +98,7 @@
 2charkhe.com
 2charkhmarket.com
 2dolphin.com
+2iran.net
 2kajangel.com
 2khat.com
 2khatpay.com
@@ -128,7 +128,6 @@
 30tamom.com
 30teb.app
 30tek.com
-30tel.com
 30tra.com
 313gole-narges.loxblog.com
 313shops.com
@@ -278,6 +277,7 @@ ab-band.com
 ab-iran.com
 ab-salem.com
 ab30.co
+abacusiran.com
 abadan-petro.com
 abadancare.com
 abadannews.com
@@ -457,6 +457,7 @@ abzar-center.com
 abzar-dashtbanian.com
 abzar-mersher.mydigify.app
 abzar-online.com
+abzar-satra.com
 abzar-yadak.com
 abzar-yaragh.com
 abzar.center
@@ -479,7 +480,6 @@ abzarardestan.com
 abzarartavil.com
 abzarasli.com
 abzarazadpour.com
-abzarbaradaran.com
 abzarbarekat.com
 abzarbartaramini.com
 abzarbastan.com
@@ -580,6 +580,7 @@ abzarplas.com
 abzarpluss.com
 abzarr.com
 abzarrasa.com
+abzarrdaghigh.com
 abzarreza.com
 abzarronix.com
 abzarsabalan.com
@@ -677,7 +678,6 @@ account30t.com
 account724.com
 accountbaba.com
 accountfa.net
-accountsiran.com
 accplus.top
 accpress.com
 accrah.com
@@ -799,6 +799,7 @@ adonisparvaz.com
 adonispharmacy.com
 adonisshop.com
 adorateb.com
+adpdent.com
 adpdigital.com
 adportal.org
 adrianapetco.com
@@ -1385,7 +1386,6 @@ alfadarou.com
 alfakesht.com
 alfamadarsanat.com
 alfasilvershop.com
-alfasportgroup.com
 alfayaragh.com
 algeroshop.com
 algorithmbartar.com
@@ -1474,6 +1474,7 @@ alkadesign.com
 allahbeygi.com
 allahdadi.com
 allameamini.org
+allamehbook.com
 allanimal.info
 allbimeh.com
 allbox.market
@@ -1640,6 +1641,7 @@ altincopy.com
 altinexchange.com
 altingoldshop.com
 altinhonar.com
+altinnii.com
 altinwatch.com
 altinwin.com
 alton-home.com
@@ -1823,6 +1825,7 @@ amitisgen.com
 amitismed.com
 amitispadstar.com
 amitisservice.com
+amitistech.com
 amitistour.com
 amitistravel.com
 amjadartgallery.com
@@ -2009,6 +2012,7 @@ anitamir.com
 aniyab.com
 aniyeh.com
 anjammidam.com
+anjirauto.com
 anjirezati.com
 anjiriran.com
 anjirnuts.com
@@ -2560,7 +2564,6 @@ ariuservice.com
 arivavape1.com
 arixun.com
 ariya98.payping.net
-ariyaboresh.com
 ariyachin.com
 ariyagraph.com
 ariyahse.com
@@ -2713,7 +2716,6 @@ arnovps.com
 aroccoland.com
 arodox.com
 arolian.com
-aromahyper.com
 aromanili.com
 aromastar-coffee.com
 aronartin.com
@@ -3310,7 +3312,6 @@ asr24.com
 asrabzar.com
 asrarayaneh.com
 asrarshabakeh.com
-asratechnology.com
 asreandishe.net
 asrecomposite.com
 asredata.com
@@ -3656,6 +3657,7 @@ avalelectronic.com
 avalimeni.com
 avalingo.app
 avalinmarket.com
+avalinshop.com
 avalkhune.com
 avalnews.com
 avalpal.com
@@ -3756,7 +3758,6 @@ avid-itc.com
 avidcarton.com
 avidisa.com
 avidkala.com
-avidmohaseb.com
 avidpayment.com
 avidsinapharmed.com
 avidtahvie.com
@@ -3809,6 +3810,7 @@ avizhehplus.com
 avizhehprint.com
 avizhehspice.com
 avltala.com
+avoart.org
 avordim.com
 avrincandle.com
 avrincoolak.com
@@ -4221,9 +4223,9 @@ bagherihome.com
 bagherikala.com
 bagherzadi.com
 bagheshahikala.com
-baghestanipharma.com
 baghiland.com
 baghneshin.com
+baghro.com
 baghshahri.com
 baghson.com
 baghvilapasargad.com
@@ -4432,6 +4434,7 @@ banehnab.com
 banehnor.com
 banehoffer.com
 banehpedia.com
+banehplus.com
 banehprime.com
 banehpushak.com
 banehshikpoosh.com
@@ -4732,7 +4735,6 @@ basaaer.com
 basaat.shop
 basafi.com
 basalam.com
-basalams.shop
 basapolymer.com
 basarfe.com
 basavaclinic.com
@@ -5021,7 +5023,6 @@ bdiland.com
 be-dook.com
 beamadditives.com
 bearingfa.com
-bearingsco.com
 beatkala.com
 beaudentt.com
 beautifulora.com
@@ -5213,7 +5214,6 @@ behshi.com
 behson.com
 behsotun.com
 behtamarket.com
-behtanet.com
 behtaraneh.com
 behtaringheymat.com
 behtarino.com
@@ -5709,7 +5709,6 @@ bodyguardsupplement.com
 boghchee.com
 boghcheh.com
 boghrat.com
-boghratlab.com
 bohemicover.com
 bokanstock.com
 bokehland.com
@@ -5737,6 +5736,7 @@ bonakdaar.com
 bonakdarisepehr.com
 bonakmirza.com
 bonaknet.com
+bonakx.com
 bonamigallery.com
 bonboosta.com
 bondarhoney.com
@@ -5840,7 +5840,6 @@ bornaborn.com
 bornacenter.com
 bornacraft.com
 bornadecor.com
-bornadent.com
 bornaelectric.com
 bornafa.com
 bornait.net
@@ -5963,7 +5962,6 @@ brandmobl.com
 brandoxin.com
 brands.irbib.com
 brandtakhfif.com
-brandweddingcard.com
 brandworld.news
 brangekhoda.com
 branour.com
@@ -6863,6 +6861,7 @@ citybagshop.com
 citybargh.com
 citycenterir.com
 citydaroo.com
+citydi.com
 cityfloweer.com
 citykaveh.com
 citymokamel.com
@@ -7077,7 +7076,6 @@ cookibook.app
 cookingflame.com
 cookisaz.shop
 cookkala.com
-cooler-pakhsh.com
 coolernavid.com
 coolernew.com
 coolerpaytakht.com
@@ -7286,7 +7284,6 @@ daftareroozname.com
 daftareshoma.com
 daftarkhoone.org
 daftarplus.com
-daghighsport.com
 dahekala.com
 dahua.one
 dahuair.com
@@ -7309,7 +7306,6 @@ dakhlino.com
 dal-inst.com
 dalahoo.com
 dalakhanicarpet.com
-dalakoo.com
 dalano.com
 dalaranstore.com
 dalbormarket.com
@@ -7558,7 +7554,6 @@ daroo.center
 daroo.plus
 daroo.shop
 daroo20.com
-darooai.com
 darooba.com
 darooboom.com
 daroobuy.com
@@ -8171,7 +8166,6 @@ diako-secure.com
 diako-store.com
 diako-system.com
 diako.ac
-diakogame.com
 diakolift.com
 diakotools.com
 dialenz.com
@@ -8214,6 +8208,7 @@ dibaone.com
 dibapc.com
 dibaptc.com
 dibasabz.com
+dibasmusic.com
 dibatejaratco.com
 dibatravel.com
 dibayadak.com
@@ -8408,6 +8403,7 @@ digimultishop.com
 diginameh.com
 diginameh.net
 diginarmafzar.loxblog.com
+diginela.com
 diginetkala.com
 diginext.academy
 digino.shop
@@ -8563,7 +8559,6 @@ dl.androidgozar.com
 dl.androidha.com
 dl.androidtime.com
 dl.applicationha.com
-dl.behtanet.com
 dl.biamoz.com
 dl.cgkok.com
 dl.daneshjooyar.com
@@ -9317,6 +9312,7 @@ drvahidhejazi.com
 drvisite.com
 drvosough.com
 drwarfarin.com
+drwest.co
 dryaghoubi.com
 dryazdani.org
 dryazdani.shop
@@ -9336,7 +9332,6 @@ drzzone.com
 ds1371dani.payping.net
 dselevator.com
 dshad.com
-dsl-ilam.com
 dsmahan.com
 dsparthome.com
 dsprojector.com
@@ -9610,13 +9605,13 @@ eitaa.com
 eitaa.shop
 eitaamember.com
 eivanpay.com
-ejanebi.com
 ejarechi.com
 ejaresandali.com
 ek3ir.com
 ekadkala.com
 ekadmall.com
 ekalagh.com
+ekaland.com
 ekalato.com
 ekariz.com
 ekbatanhome.com
@@ -9970,7 +9965,6 @@ eniac.market
 eniazmandi.com
 enigma-home.com
 eniskala.com
-enjaneb.com
 ensabz.com
 ensafnews.com
 entekhab.city
@@ -10065,7 +10059,6 @@ ervinpizza.com
 erythron-lab.com
 erythron.net
 esaadat.com
-esaakht.com
 esaba-battery.com
 esafir.com
 esahand.com
@@ -10106,6 +10099,7 @@ eshghstyle.com
 eshick.com
 eshkevaritour.com
 eshmit.com
+eshomer.com
 eshoosh.com
 eshop.mindorahub.com
 eshopping.center
@@ -10464,6 +10458,7 @@ fanavaran.co
 fanavaran.shop
 fanavaranomid.com
 fanavarantablo.com
+fanavarbargh.com
 fanavarco.com
 fanavarit.com
 fanavarpooya.com
@@ -10553,7 +10548,6 @@ faragamara.com
 faragarsanat.com
 faragasht.com
 faragassanat.com
-faragift.com
 faragir.net
 faragiri.com
 faragostar-co.com
@@ -10663,7 +10657,6 @@ farazforood.com
 farazhouse.com
 farazkavian.com
 farazmaco.com
-farazmelk.com
 farazpardazan.com
 farazpart.com
 farazraya.com
@@ -10683,7 +10676,6 @@ fardabranding.com
 fardabroker.com
 fardadaccessory.com
 fardadbook.com
-fardadigi.com
 fardadimen.com
 fardadkala.com
 fardadlife.com
@@ -10866,6 +10858,7 @@ fartakkhodro.com
 fartakmarket.com
 fartaksabz.com
 fartakserver.com
+farteb.com
 farvardinhoney.com
 faryan.cloud
 faryanelectric.com
@@ -11120,6 +11113,7 @@ filmtarsnak.com
 filoger.com
 filontextile.com
 filterbazar.com
+filterdiesel.com
 filterpressiran.com
 filwest.com
 fimapro.org
@@ -11304,7 +11298,6 @@ fooladmaham.com
 fooladnovinarka.com
 fooladsanatnovin.com
 fooladshahan.com
-fooladyaran.com
 foorigem.com
 footbaliga.com
 football-tehran.com
@@ -11386,7 +11379,6 @@ fpcoshop.com
 fphyto.com
 fpmoulding.com
 fpn-afrang.com
-fracturedns.info
 fraudo.org
 freecookamini.com
 freeformland.com
@@ -11697,7 +11689,6 @@ genaveh.shop
 genavehkala.com
 genavehrc.com
 genavehshop.com
-genavehstore58.com
 genavehvip.com
 geneofit.com
 general-berlin.com
@@ -11756,6 +11747,7 @@ germanterm.com
 germanylock.com
 gervera.com
 gesnerfilter.com
+gethashguard.com
 getjoule.co
 getlogi.com
 getpadv.com
@@ -12268,7 +12260,6 @@ golikala.com
 golinja.com
 golisaz.shop
 golizeh.com
-goljaam.com
 golkadereyhan.com
 golkhanehbazar.com
 golkhanehiran.com
@@ -12318,7 +12309,6 @@ gonbad.me
 gonnaelec.com
 goodarzico.com
 goodykala.com
-goodzilo.com
 googlekala.com
 googlepars.com
 googlertrade.com
@@ -12506,6 +12496,7 @@ h2okala.com
 h30yadak.com
 h3kala.com
 h3watch.com
+haabeh.com
 haajhasan.com
 haalekhoob.com
 haalperfumes.com
@@ -12604,7 +12595,6 @@ hairpluse.com
 haitianaras.com
 haitianaras.net
 hajabzar.com
-hajaqa.com
 hajataryazdi.com
 hajbehrooz.com
 hajbereng.com
@@ -12907,7 +12897,6 @@ hamyarhub.com
 hamyarjanebi.com
 hamyarlent.com
 hamyarnb.com
-hamyarnik-co.com
 hamyaronline.net
 hamyarpet.com
 hamyarpezeshk24.com
@@ -13141,7 +13130,6 @@ heidariservice.com
 heidarstore.com
 heilton.com
 hejabenafis.com
-hejabkhorshid.com
 hejabshams.com
 hejazi-store.com
 hejratco.com
@@ -13214,7 +13202,6 @@ hero-sport.com
 herokala.com
 heroplst.com
 heroplus.pet
-heroversegallery.com
 herzejan.com
 herzmir.com
 hesabamooz.com
@@ -13312,7 +13299,6 @@ hidalu.com
 hidarman.com
 hidaru.com
 hidata.org
-hidika.co
 hidromek.azyol.com
 hielina.online
 highbargh.com
@@ -13348,6 +13334,7 @@ himalia.co
 himanetstore.com
 himaweb.net
 himfadaru1.com
+himodem.com
 himokamel.net
 himora.net
 himorya.com
@@ -13436,10 +13423,10 @@ hnpakhsh.com
 ho3j.shop
 hobabchi.com
 hoberco.com
+hobokshop.com
 hoda.agency
 hodaargham.com
 hodahedayati.com
-hodalaw.org
 hodapay.com
 hodaroohi.com
 hodatel.net
@@ -13613,7 +13600,6 @@ hoohaal.com
 hookahmah.com
 hookahpersian.com
 hooma.org
-hoomaanprint.com
 hoomamod.com
 hoomandokme.com
 hoomatstore.com
@@ -13675,6 +13661,7 @@ hooshmand.me
 hooshmandafzar.com
 hooshmandco.com
 hooshmandcontrol.com
+hooshmandpaya.com
 hooshmg.com
 hooshnama.com
 hooshran.app
@@ -13683,7 +13670,6 @@ hooshtan.com
 hooshtavan.com
 hooyankala.com
 hoozad.com
-hopeino.com
 hopestarirani.com
 horiaa.com
 horiakala.com
@@ -14203,7 +14189,6 @@ imotouch.com
 imou-iran.com
 imperlandplast.com
 implantcenteriranian.com
-impo.app
 importxport.org
 imrt.dev
 ims.shahabmahd.com
@@ -14578,7 +14563,6 @@ iranescape.com
 iranesco.com
 iranet.online
 iranetesal.co
-iranev.net
 iranex.me
 iranexchange.com
 iranexpand.com
@@ -14626,7 +14610,6 @@ irangpu.com
 irangraphix.com
 irangs.com
 irangutter-co.com
-iranhabana.org
 iranhamayesh.org
 iranhanofer.com
 iranhat.com
@@ -14764,7 +14747,6 @@ iranmahalle.com
 iranmaliat.com
 iranmarcopolo.com
 iranmarkazi.com
-iranmarket.app
 iranmarket24.shop
 iranmarshal.com
 iranmartec.com
@@ -15084,7 +15066,6 @@ irpga.com
 irpik.com
 irpointcenter.com
 irpower.com
-irpremium.trade
 irsafam.org
 irsafar.com
 irsaka.com
@@ -15162,7 +15143,6 @@ ishooess.com
 ishopp.net
 ishopsport.com
 isi-isc.com
-iskast.com
 islamicdoc.com
 islamicdoc.org
 islamplus.net
@@ -15571,7 +15551,6 @@ jazirehapp.com
 jazirehit.com
 jazirehlent.com
 jazireyebazi.com
-jazzab.net
 jazzaban.com
 jcitytv.com
 jdamirkabir.com
@@ -15904,6 +15883,7 @@ kalaban.app
 kalabarghalborz.com
 kalabargharef.com
 kalabarghi.com
+kalabato.com
 kalabazar.com
 kalabet.com
 kalabiar.com
@@ -16344,6 +16324,7 @@ karyabikerman.com
 karyabiranii.com
 karyabnova.com
 karyabsystem.com
+karzankala.com
 karzar.net
 kasabeh.org
 kasb-co.com
@@ -16841,6 +16822,7 @@ khatamcarpet.com
 khatampc.com
 khatampolymer.com
 khatamsystem.com
+khatamtejarat.com
 khatcoffee.com
 khate-bartar.com
 khateelm.com
@@ -16876,7 +16858,6 @@ khazarpool.com
 khazartebshomal.com
 khazraeeshop.com
 khazragolab.com
-khcut.com
 khedmatazma.com
 khedmatban.com
 khedmatgozaran.com
@@ -16950,6 +16931,7 @@ khonenoghteh.com
 khoneshow.com
 khonok.com
 khonyagar.com
+khoob.net
 khoobb.com
 khoobehbazar.com
 khoodro24.com
@@ -17499,6 +17481,7 @@ ks-shana.com
 ksa-co.com
 kshmsh-arefi.com
 kshopland.com
+kskerman.com
 ksmglobalholding.com
 ksmstyle.net
 kspfarzan.com
@@ -17561,7 +17544,6 @@ ladkala.com
 ladybossnew.com
 ladyhelenshop.com
 ladynaaz.com
-ladyrose1963.com
 ladysho.com
 ladystoneco.com
 ladytak.com
@@ -17818,7 +17800,6 @@ lentpars.com
 lenzak.com
 lenzava.com
 lenzdell.com
-lenzoprh.com
 leo-water.com
 leonishop.com
 leopars.com
@@ -17904,6 +17885,7 @@ lifeline.coffee
 lifepharmed.com
 liferayan.com
 lifesazan.com
+lifesenseiran.com
 lifeservice.co
 lifeversache.com
 lifigure.com
@@ -18016,7 +17998,6 @@ liorent.com
 liosamart.com
 liotell.com
 lipak.com
-lipco.net
 liproj.com
 lirasad.com
 liravix.com
@@ -18098,7 +18079,6 @@ loofik.com
 lookibook.com
 lookobook.com
 lookrooz.com
-looksfile.com
 loolehetesalat.com
 loolehmarket.com
 loolino.com
@@ -18530,7 +18510,6 @@ mahdi-yas.loxblog.com
 mahdiarhoshafza.com
 mahdibabak.com
 mahdihejazi.com
-mahdikhaleghi.com
 mahdikhanideh.com
 mahdimayeli.com
 mahdimode.com
@@ -18624,6 +18603,7 @@ mahsamahyar-store.com
 mahsamaleki.com
 mahsan.shop
 mahsan.top
+mahsanat.com
 mahsansalamat.com
 mahsaonlin.com
 mahsashadan.com
@@ -18771,6 +18751,7 @@ makran.org
 makranfish.com
 makshelf.com
 maktabkhooneh.org
+maktabsaze.org
 maktabtv.com
 maku-shop.com
 makufz.org
@@ -18911,6 +18892,7 @@ maninour.com
 manipardazesh.com
 maniradecor.com
 maniranrayaneh.com
+manirco.com
 manisda.com
 manishopi.com
 manizgallery.com
@@ -19112,7 +19094,6 @@ maryamsoft.com
 maryamv.com
 maryamzamani.com
 marzban.net
-marziehshoukat.com
 marzihub.com
 marzinshop.com
 marzkadeh.com
@@ -19154,6 +19135,7 @@ mashhadlan.com
 mashhadmag.com
 mashhadmihome.com
 mashhadms.com
+mashhadneuroclinic.com
 mashhadpezeshk.com
 mashhadpharma.com
 mashhadpipe.com
@@ -19233,6 +19215,7 @@ massoudlab.com
 massshopping.net
 master-gamer.com
 masterdl.com
+mastergame.shop
 masterkala.com
 masteryar.com
 mata24.com
@@ -19428,7 +19411,6 @@ mediakhadamat.com
 mediakhodro.com
 medianasms.com
 mediapayamak.com
-mediapharm.net
 mediaresan.com
 mediarest.net
 mediastream.digikala.com
@@ -19606,6 +19588,7 @@ mehrdadpelak.com
 mehrdadsadeghi.com
 mehrdadtumari.com
 mehrdaru.com
+mehrdl.musitraf.com
 mehreab.com
 mehrearia.com
 mehrebtekartvto.com
@@ -19713,6 +19696,7 @@ melicharter.com
 melicharter.net
 melicharter.org
 melikaaghili.com
+melikabigham.com
 melikashop.com
 melikasodagar.com
 melinataj.com
@@ -19862,6 +19846,7 @@ metajosh.com
 metalaptopbaneh.com
 metalaser.shop
 metaldecorative.com
+metaldig.com
 metalineco.com
 metaliran.com
 metallandd.com
@@ -20009,6 +19994,7 @@ mihanpanel.com
 mihanpardaz.com
 mihanpayment.com
 mihanpin.com
+mihanprinter.com
 mihanserver.com
 mihanservice.com
 mihanshop.com
@@ -20021,7 +20007,6 @@ mihanteb.com
 mihantire.com
 mihanwebdesign.com
 mihanwebhost.com
-mihanwebmaster.com
 mihanwp.com
 mihaweb.com
 mihmansho.com
@@ -20889,7 +20874,6 @@ motojanebi.com
 motokasket.com
 motolandco.com
 motomosavi.com
-motonoos.com
 motopay.shop
 motor-khodro-alborz.com
 motor-khodro.com
@@ -21150,6 +21134,7 @@ musicesal.loxblog.com
 musicesal.tebyan.net
 musiciom.com
 musicpusic.com
+musics-mehr.com
 musicstations.loxblog.com
 musighi.com
 musilon.com
@@ -21179,6 +21164,7 @@ my.makran.org
 my.novinhesab.com
 my.paytwit.com
 my.pmpiran.com
+my.sanayegpi.com
 my.sarzamin.online
 my.vistawebco.com
 my.zhinotech.com
@@ -21253,6 +21239,7 @@ mysilcare.com
 mysismooni.com
 mysporter.org
 mysterypay.com
+mytamino.com
 mytarnama.com
 mytehranmusic.com
 mytendo.net
@@ -21435,6 +21422,7 @@ nama3d.com
 namaashot.com
 namaava.com
 namabaz.com
+namabazaar.com
 namadautomation.com
 namadin.co
 namadis.com
@@ -21455,7 +21443,6 @@ namateb.org
 namatek.com
 namavaran-edu.com
 namavarangroup.com
-namavid.com
 namayande.com
 namayandegi.com
 namayandegii.com
@@ -21479,7 +21466,6 @@ namisanati.com
 namisport.com
 namitahrir.com
 namitextile.com
-namiyapack.com
 namjoo-ft.com
 namnak.com
 namnamscarf.com
@@ -21563,6 +21549,7 @@ narin.co
 narincenter.com
 naringames.com
 narinshargh.com
+narinteam.com
 narmafzarcenter.com
 narmafzarchi.com
 narmafzarclub.com
@@ -21774,6 +21761,7 @@ nedamandkari.com
 nedaposhtam.com
 nedaresanan.com
 nedasamak.com
+nedaserver.com
 nedashoes.com
 nedasys.com
 nedateb.com
@@ -22102,7 +22090,6 @@ nihankala.com
 niik-women.com
 niikak.com
 nik-med.com
-nik-mehr.com
 nika-mandegar.com
 nika-school.com
 nikabco.com
@@ -22181,7 +22168,6 @@ niknew.com
 niknouri.com
 nikoelec.com
 nikogem.com
-nikokari.info
 nikoo-shop.com
 nikooartschool.com
 nikoobook.com
@@ -22244,6 +22230,7 @@ nilagallery.com
 nilagostar.com
 nilamedic.com
 nilaperfume.com
+nilarosecompany.com
 nilaroze.com
 nilay.shop
 nilcloth.com
@@ -22654,7 +22641,6 @@ nosratco.net
 nosratedu.com
 nosratplus.com
 nostop.loxblog.com
-notactive.store
 notaknuts.com
 notashan.org
 notashgroup.com
@@ -22738,6 +22724,7 @@ novinimplant.com
 novininsta.com
 novininsurance.com
 novinjame.com
+novinjanebi.com
 novinkala.net
 novinkco.com
 novinlearn.com
@@ -22761,7 +22748,6 @@ novinpardakht.com
 novinpars.com
 novinparva.com
 novinpaydarco.com
-novinplus.com
 novinpoolad.com
 novinrayehe.com
 novinrcc.com
@@ -22779,6 +22765,7 @@ novinsim.com
 novinsismooni.com
 novinsitesaz.com
 novinskills.com
+novinstone.com
 novintahrir.com
 novintajhiz.org
 novinteb.co
@@ -22824,6 +22811,7 @@ nozaddarman.com
 nozhanmarket.com
 nozhic.com
 nozohourtejarat.com
+npabattery.com
 npco.net
 npnutritioniran.com
 nppal.com
@@ -23055,6 +23043,7 @@ omrantd.com
 omrino.com
 omrpacs.com
 on-linebazaar.com
+onazad.com
 onbarg.com
 onclass.org
 oncoparto.com
@@ -23135,6 +23124,7 @@ orara.shop
 orascrub.com
 orashigroup.com
 orasiacargo.com
+orasiapet.com
 orateb.com
 orbital-battery.com
 orborox.com
@@ -23305,6 +23295,7 @@ oxymeda.com
 ozamaan.com
 ozhenbeauty.com
 ozhenkala.com
+ozhenn.com
 ozonecard.app
 ozonperfume.com
 ozotoys.com
@@ -23502,6 +23493,7 @@ pamukstore.com
 pan-packaging.com
 panah.co
 panahalizadeh.com
+panahande-academy.com
 panahesabz.com
 panahgah.com
 panahgallery.com
@@ -23556,6 +23548,7 @@ panelmammutco.com
 panelpayamak.com
 panelsabet.me
 paneltelegram.com
+pangolpet.com
 pangouan.com
 panguinfashion.com
 panikad.com
@@ -23680,6 +23673,7 @@ pardis-ketab.com
 pardis-sanat.com
 pardis-sanat.net
 pardisan-edu.com
+pardisanhotel.com
 pardisansystem.com
 pardisayousefi.com
 pardisazma.com
@@ -23790,7 +23784,6 @@ parnvia.com
 paroo.academy
 parquetme.com
 parrcosmetics.shop
-parreh.com
 pars-bit.com
 pars-choob.com
 pars-crafts.com
@@ -23804,6 +23797,7 @@ pars-pack.com
 pars-part.com
 pars.ae
 pars.computer
+pars.taxi
 pars724.com
 pars8.com
 parsa-ac.com
@@ -23979,7 +23973,6 @@ parsigame.loxblog.com
 parsigdatabase.com
 parsigoo.com
 parsildar.com
-parsilonpaint.com
 parsimap.com
 parsimen.net
 parsinaco.com
@@ -24176,7 +24169,6 @@ partolab.com
 partonlineco.com
 partoo.net
 partopoosh.com
-partoscreen.com
 partoshop.net
 partotype.com
 partpaint.com
@@ -24500,6 +24492,7 @@ penarts.net
 pendarbook.com
 pendarepars.com
 pendargan.com
+pendarmovie.com
 pendarnet.com
 pendarpack.com
 pendarsanat.com
@@ -24819,7 +24812,6 @@ pharmex.me
 pharmilon.com
 phdphd.org
 pheacco.com
-pheecoffee.com
 phgamesir.com
 phibrowscenter.com
 philekhoob.com
@@ -25129,6 +25121,7 @@ podkala.com
 podkesh.com
 podraco.com
 podro.com
+poemse.com
 pointstyle.co
 poladmehr.com
 polam.io
@@ -25297,6 +25290,7 @@ pouperbeauty.com
 pouran.net
 pourangallery.com
 pouranistone.com
+pourashraf.com
 pourateb.com
 pourbagheri.com
 pourdanesh.com
@@ -25831,6 +25825,7 @@ rahinab.com
 rahineart.com
 rahino.org
 rahino3d.com
+rahista.com
 rahito.com
 rahjooian.com
 rahjou.com
@@ -25900,6 +25895,7 @@ raikado.com
 raikamed.com
 raikauniform.com
 railgasht.com
+railonline.org
 railymode.com
 rainelecteronic.com
 rainsportbu.com
@@ -26134,9 +26130,7 @@ ratashop.com
 ratekstore.com
 ratines.com
 ratingene.com
-ratingroup.com
 rava-co.com
-ravaano.com
 ravadgar.com
 ravadid.org
 ravaghdesign.com
@@ -26665,7 +26659,6 @@ rohaniperfume.com
 roharoho.com
 roisachoob.com
 rojagoldgallery.com
-rojamakeup.com
 rojanelec.com
 rojashop.com
 rojaskinhome.com
@@ -27052,6 +27045,7 @@ ruban.com
 rubbersia.com
 rubikagames.com
 rubikamp.org
+rubikaweb.com
 ruby-gallery.com
 rucces.com
 rudabeh.app
@@ -27271,6 +27265,7 @@ sabziran.com
 sabzisthotelco.com
 sabziyaneh.com
 sabzkoosh.com
+sabzkoshan.com
 sabzmand.com
 sabznahad.com
 sabzpardaz.org
@@ -27441,6 +27436,7 @@ safirhotel.net
 safirmall.com
 safirmazandaran.com
 safironline.net
+safirsalamati.net
 safirsps.com
 safirstores.com
 safitejarat.com
@@ -27576,7 +27572,6 @@ salam-charity.com
 salam-estekhdam.com
 salam-pay.com
 salam.jozvehkade.com
-salamaneh.com
 salamat-kala.com
 salamat.market
 salamat313.com
@@ -27862,6 +27857,7 @@ sanabook.com
 sanadarooparsian.com
 sanadata.com
 sanahamrah.com
+sanahazbavi.com
 sanahomex.com
 sanait.net
 sanakhan-ht.com
@@ -28182,6 +28178,7 @@ sarzaminheyvanat.com
 sarzaminlaptop.com
 sarzaminmuod.com
 sarzaminmusic98.loxblog.com
+sarzaminnozadan.com
 sarzaminroya.com
 sarzaminsimorgh.com
 sarzaminsoghati.com
@@ -28617,7 +28614,6 @@ sepiko.pet
 sepinoodac.com
 sepizo.com
 sepordeh.com
-seposhop.com
 sepplastic.com
 septa.agency
 sequoia-beauty.com
@@ -28786,6 +28782,7 @@ shabakesam.com
 shabakeshin.com
 shabakeweb.com
 shabakieh.com
+shabamusic.com
 shabanali.com
 shabaneroozi.com
 shabchareh.com
@@ -28837,6 +28834,7 @@ shafa.doctor
 shafa24.com
 shafa320.com
 shafaarad.com
+shafabakhsh.net
 shafadehco.com
 shafaeianmed.com
 shafaf.com
@@ -29337,6 +29335,7 @@ shikshad.com
 shikshelfgallery.com
 shiksho.co
 shiksol.com
+shiloshop.com
 shima-hairtransplant.com
 shimashoes.com
 shimi-khan.com
@@ -30262,7 +30261,6 @@ soortak.com
 soosoogallery.com
 soozan.app
 soqatland.com
-sorateb.com
 sorayaco.com
 sorayakavir.com
 sorbuskala.com
@@ -30705,6 +30703,7 @@ t16qom.safar724.com
 t17karaj.safar724.com
 t17mashhad.safar724.com
 t1babol.safar724.com
+t1guard.com
 t1kerman.safar724.com
 t1mashhad.safar724.com
 t1rafsanjan.safar724.com
@@ -31014,7 +31013,6 @@ takbash.com
 takbelit.com
 takbelt.com
 takbergas.com
-takblog.net
 takbook.com
 takcactus.com
 takchapgar.com
@@ -31252,6 +31250,7 @@ tanavarteam.com
 tandis-kala.com
 tandisceramic.com
 tandisezarin.com
+tandiskaala.com
 tandisland.com
 tandisltd.com
 tandisonline.com
@@ -31324,7 +31323,6 @@ taradisbaf.com
 taradoor.com
 tarafdari.com
 taragc.com
-tarahanengareh.com
 tarahanit.com
 tarahanmarket.com
 tarahanprinting.com
@@ -31365,7 +31363,6 @@ tarazmaker.com
 tarazmayesh.com
 tarazmobile.com
 tarazpeymayeshtarh.com
-tarazsazan.co
 tarazsazan.com
 tarbiatbonyadi.com
 tarcheh.com
@@ -31482,6 +31479,7 @@ tasisatyar.com
 tasisco.com
 taskmiran.com
 tasmebazar.com
+tasmecentral.com
 tasmeonline.com
 tasnaa.com
 tasnim.co
@@ -31660,7 +31658,6 @@ teccaf.com
 tech-day.tech
 tech-kala.com
 techabzar.com
-techdrstore.com
 techkadeh.com
 techkharid.com
 techkonar.com
@@ -31735,7 +31732,6 @@ tecsanat.com
 tecsho.com
 tediban.com
 tedontech.com
-tedxiran.com
 tedyshop.com
 tedytoys.com
 teekal.com
@@ -31743,6 +31739,7 @@ teenor.shop
 teeteesh.com
 tefalbuy.com
 tefotoshop.com
+teh-music.com
 tehcp.com
 tehlux.com
 tehran-card.shop
@@ -31810,6 +31807,7 @@ tehranhyd.com
 tehraniarts.com
 tehranidecor.com
 tehraniexhaust.com
+tehranifit.shop
 tehranigraphic.com
 tehranimages.com
 tehranimajales.com
@@ -32083,6 +32081,7 @@ thrustsky.com
 tiahugallery.com
 tiamstore.com
 tiandy.camera
+tianoplast.com
 tiarabeauty.net
 tiarakala.com
 tiaraoptic.com
@@ -32282,6 +32281,7 @@ tokanweb.com
 tokepaa.com
 tokhmedaghtohid.com
 tokinoosh.com
+toklantoos.com
 tolidafarinan.com
 tolidatmelli.com
 toliddata.com
@@ -32607,7 +32607,6 @@ tsi-shop.com
 tsit.org
 tslone.com
 tsnoavaran.com
-tstonline.com
 tstsilva.com
 tstvolleyball.com
 ttaria.com
@@ -32617,7 +32616,6 @@ tte.payping.net
 ttelstore.com
 ttelt.com
 tticctv.com
-ttlamp.com
 ttojihi.com
 ttoqom.com
 ttshahr.com
@@ -32631,7 +32629,6 @@ tukantools.com
 tukaprotein.com
 tulikamode.com
 tunekala.com
-tunexi.com
 tuning-monster.com
 tuningcenterrasht.com
 tuningyadak.com
@@ -32643,6 +32640,7 @@ turboitshop.com
 turbosite.app
 turbotec-co.com
 turismocompany.com
+turkalmarket.com
 turkazhome.com
 turkehome.com
 turkemanpooshak.com
@@ -32680,6 +32678,7 @@ tyakala.com
 tyeso.org
 typeiran.com
 typemts.com
+typeo.top
 typotahrir.com
 tyracosmetics.com
 tyscotech.com
@@ -33388,7 +33387,6 @@ vsmt.payping.net
 vspsms.com
 vssahar.com
 vtejarat.com
-vtwo.org
 vunashop.com
 vycross.com
 vymand.com
@@ -33572,7 +33570,6 @@ wikipezeshk.com
 wikiravan.com
 wikisa.org
 wikisaffron.org
-wikishahid.com
 wikishia.net
 wikitahrir.com
 wikixchange.com
@@ -33918,7 +33915,6 @@ yadakdrive.com
 yadakeston.com
 yadakfory.com
 yadakfrosh.com
-yadakgearbox.com
 yadakhodro.com
 yadakhub.com
 yadakhyper.com
@@ -34120,7 +34116,6 @@ yaylairan.com
 yazbook.com
 yazd-mobile.com
 yazd24.com
-yazdairways.com
 yazdana.com
 yazdanfoolad.com
 yazdanii.com
@@ -34135,6 +34130,7 @@ yazdccima.com
 yazdclick.com
 yazddigitall.com
 yazdfarda.com
+yazdgame.com
 yazdgenerator.com
 yazdgoldis.shop
 yazdgonbad.com
@@ -34165,6 +34161,7 @@ yeganeh.co
 yegheroon.com
 yegima.com
 yejayekhoob.com
+yek.academy
 yekbaar.com
 yekgam.org
 yekgem.com
@@ -34325,10 +34322,8 @@ zagrosrayaneh.com
 zagrossanat.com
 zagrostrade.com
 zahedan-kala.com
-zahediaval.com
 zahradoosti.com
 zahraebrahimi.academy
-zahrageen.com
 zahragolaij.com
 zahrahasani.com
 zahralotfilaw.com
@@ -34375,6 +34370,7 @@ zanbourak.com
 zancoiran.com
 zandbiotech.com
 zandhost.com
+zandikala.com
 zandiperfume.com
 zandiye.com
 zandperfumes.com
@@ -34417,7 +34413,6 @@ zarabiwatch.com
 zarafe.com
 zarafeyejadooyi.com
 zarajutti.com
-zarasan.shop
 zaraveh.com
 zarbaf-torkaman.com
 zarbaf.org
@@ -34531,7 +34526,6 @@ zarofer.com
 zarotishop.com
 zarpay.gold
 zarpay24.com
-zarpeste.com
 zarphone.com
 zarpin.com
 zarrinbags.com
@@ -34584,12 +34578,12 @@ zaytooni.com
 zazdress.com
 zbime.com
 zcoinn.com
+zdbano.com
 zdesign1.com
 zebardastan.com
 zebeloo.com
 zebline.com
 zebrang.com
-zebrashadin.com
 zebrasia.com
 zed.fit
 zedcharter.com
@@ -34754,7 +34748,6 @@ zibafitshop.com
 zibagah.com
 zibagraph.com
 zibahouse.com
-zibakade.com
 zibakav.com
 zibalogist.com
 zibaloun.com
@@ -34846,7 +34839,6 @@ zisst.com
 zistagram.com
 zistasgari.com
 zistashop.com
-zistfa.com
 zistgar.com
 zistonline.com
 zistpardazesh.com
