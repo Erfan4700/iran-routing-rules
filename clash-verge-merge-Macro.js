@@ -25,7 +25,7 @@ const HAGEZI_TIER = "proplus";
 // --- GLOBAL CONTENT & THREAT INTELLIGENCE (Macro Bundles) ---
 const ENABLE_HAGEZI_SECURITY_ALL = true;   // [Macro] Merges TIF-Mini, Fake, Badware & DynDNS into 1 file
 const ENABLE_HAGEZI_SECURITY_IP = true;    // [Macro] Merges TIF-IP & DoH Bypass IPs into 1 file
-const ENABLE_HAGEZI_CONTENT_ALL = true;    // [Macro] Merges Adult (NSFW), Gambling & Popups into 1 file
+const ENABLE_HAGEZI_CONTENT_ALL = true;    // [Macro] Merges Adult (NSFW), Gambling (Global + Iran) & Popups
 
 // --- ANTI-PIRACY & COPYRIGHT (Kept Standalone to Prevent Breaking Downloads/Torrents) ---
 const ENABLE_ANTI_PIRACY = false;          // [Optional | Standalone] Blocks torrent trackers & warez portals
@@ -960,22 +960,19 @@ compileFeed(ENABLE_HAGEZI_SECURITY_IP, "hagezi-security-ip", "ipcidr", "mrs", `$
 compileFeed(ENABLE_IRAN_SECURITY, "iran-all-security", "domain", "mrs", `${IRAN_RULES_BASE_URL}iran-all-security.mrs`, SECURITY_INTERVAL, "REJECT", false);
 compileFeed(ENABLE_IRAN_SECURITY, "iran-all-security-ip", "ipcidr", "mrs", `${IRAN_RULES_BASE_URL}iran-all-security-ip.mrs`, SECURITY_INTERVAL, "REJECT", true);
 
-// 3. Content Filtering (NSFW / Gambling / Popups Macro Bundle)
+// 3. Content Filtering (NSFW / Gambling (Global + Iran) / Popups Macro Bundle)
 compileFeed(ENABLE_HAGEZI_CONTENT_ALL, "hagezi-content-all", "domain", "mrs", `${HAGEZI_RAW_URL}HageziContentAll.mrs`, STANDARD_INTERVAL, "REJECT", false);
+compileFeed(ENABLE_HAGEZI_CONTENT_ALL, "iran-modular-gambling", "domain", "mrs", `${IRAN_RULES_BASE_URL}iran-modular-gambling.mrs`, STANDARD_INTERVAL, "REJECT", false);
 
 // 4. Standalone Anti-Piracy (Never merged into Content to protect downloads)
 compileFeed(ENABLE_ANTI_PIRACY, "hagezi-antipiracy", "domain", "mrs", `${HAGEZI_RAW_URL}HageziAntiPiracy.mrs`, STANDARD_INTERVAL, "REJECT", false);
 
-// 5. Iranian Apps & App Exceptions (Exceptions always precede Adblock & use domestic DNS)
+// 5. Iranian Apps & App Exceptions (Process-level routing; metrix.ir DNS already handled by +.ir)
 if (ENABLE_IRAN_DIRECT) {
   compileFeed(true, "iran-app-exceptions", "classical", "text", `${IRAN_RULES_BASE_URL}iran-app-exceptions.txt`, STANDARD_INTERVAL, "DIRECT", false);
-  BASE_FAKE_IP_FILTER.push("rule-set:iran-app-exceptions");
-  BASE_NS_POLICY["rule-set:iran-app-exceptions"] = [...PURE_DOMESTIC_RESOLVERS];
 
   if (BYPASS_ADBLOCK_FOR_IRAN_APPS) {
     compileFeed(true, "iran-all-apps", "classical", "text", `${IRAN_RULES_BASE_URL}iran-all-apps.txt`, STANDARD_INTERVAL, "DIRECT", false);
-    BASE_FAKE_IP_FILTER.push("rule-set:iran-all-apps");
-    BASE_NS_POLICY["rule-set:iran-all-apps"] = [...PURE_DOMESTIC_RESOLVERS];
   }
 }
 
@@ -1022,8 +1019,6 @@ if (ENABLE_IRAN_DIRECT) {
   if (!BYPASS_ADBLOCK_FOR_IRAN_APPS) {
     BASE_RULE_PROVIDERS["iran-all-apps"] = makeProvider("iran-all-apps", "classical", "text", `${IRAN_RULES_BASE_URL}iran-all-apps.txt`, STANDARD_INTERVAL);
     STATIC_RULES_STAGE2.push("RULE-SET,iran-all-apps,DIRECT");
-    BASE_FAKE_IP_FILTER.push("rule-set:iran-all-apps");
-    BASE_NS_POLICY["rule-set:iran-all-apps"] = [...PURE_DOMESTIC_RESOLVERS];
   }
 
   // Evaluate abroad-hosted Iranian services BEFORE `iran-all-domains` and `.ir` catch-all so IRAN-ABROAD switching works for all entries
