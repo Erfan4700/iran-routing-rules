@@ -90,7 +90,7 @@ UNBREAK_WHITELIST = {
     "tapsi.cab", "tap33.me", "taximaxim.com", "kavenegar.com", "ghasedak.me",
     "raychat.io", "bale.ai", "eitaa.com", "farsitel.com", "neshan.org",
     "rajman.org", "cedarmaps.com", "aparat.com", "telewebion.com", "filimo.com",
-    "varzesh3.com", "dl150m.info", "dl175m.info", "linkulu.com", "film2media.cam", "qmehr724.com"
+    "varzesh3.com", "qmehr724.com"
 }
 
 # Domains that must NEVER be direct (Proxy-required, broken, or international CDNs)
@@ -99,7 +99,7 @@ SAFETY_EXCLUDE_EXACT = {
     "googleapis.com", "gvt1.com", "radiojavan.com", "ubuntu.com", "wordpress.com",
     "animelist.ir", "gamepass.ir", "waze.com"
 }
-SAFETY_EXCLUDE_CONTAIN = ("google.com", "ooklaserver.net", "cloudflare.com")
+SAFETY_EXCLUDE_SUFFIXES = ("google.com", "ooklaserver.net", "cloudflare.com")
 
 
 def is_whitelisted(domain: str) -> bool:
@@ -433,7 +433,7 @@ def clean_domain(line: str) -> Optional[str]:
         return None
     if target in SAFETY_EXCLUDE_EXACT or any(target.endswith("." + bad) for bad in SAFETY_EXCLUDE_EXACT):
         return None
-    if any(sub in target for sub in SAFETY_EXCLUDE_CONTAIN):
+    if any(target == sub or target.endswith("." + sub) for sub in SAFETY_EXCLUDE_SUFFIXES):
         return None
 
     if EXTRACTOR:
@@ -766,7 +766,8 @@ def export_ip_target(name: str, cidrs: List[str]):
             f.write(f"{c}\n")
     with open(TEXT_DIR / f"{name}.list", "w", encoding="utf-8") as f:
         for c in cidrs:
-            f.write(f"IP-CIDR,{c},no-resolve\n")
+            prefix = "IP-CIDR6" if ":" in c else "IP-CIDR"
+            f.write(f"{prefix},{c},no-resolve\n")
     with open(TEXT_DIR / f"{name}.yaml", "w", encoding="utf-8") as f:
         f.write("payload:\n")
         for c in cidrs:
@@ -930,6 +931,7 @@ def main():
             asns.add(f"IP-ASN,{first_col}")
 
     if len(raw_ip_list) < 500:
+        print("  [!] IP fetch count too low; restoring from baseline snapshot...", flush=True)
         raw_ip_list.extend(load_baseline("iran-ip"))
     else:
         save_baseline("iran-ip", set(raw_ip_list))
@@ -1102,7 +1104,6 @@ def main():
     print("\n[+] 5/9: Aggregating & Geo-Checking Pure Non-IR Domestic Domains...", flush=True)
     whitelist_non_ir = {d for d in UNBREAK_WHITELIST if not is_ir_domain(d)}
     raw_candidate_domains = set(whitelist_non_ir)
-    raw_candidate_domains.update({d for d in load_baseline("iran-domains") if not is_ir_domain(d)})
 
     # Track curated / trusted sources (protected from silent drop on GitHub Actions DNS timeouts)
     trusted_direct_domains: Set[str] = set(whitelist_non_ir) | v2fly_direct_domains | ito_msg_domains
@@ -1252,6 +1253,17 @@ def main():
         except Exception as e:
             print(f"  [!] Enamad Parse Warning: {e}", flush=True)
 
+    # Layer 2 Resilience: Only use domain baseline as a true fallback when live upstream ingestion is degraded
+    if len(raw_candidate_domains) < 5000:
+        baseline_domains = {d for d in load_baseline("iran-domains") if not is_ir_domain(d)}
+        print(
+            f"  [!] Live domain candidates unexpectedly low ({len(raw_candidate_domains)}); "
+            f"restoring {len(baseline_domains)} domains from baseline fallback...",
+            flush=True,
+        )
+        raw_candidate_domains.update(baseline_domains)
+        trusted_direct_domains.update(baseline_domains)
+
     raw_candidate_domains = (raw_candidate_domains - pruned_ads - pruned_threats)
     raw_candidate_domains = {d for d in raw_candidate_domains if not is_ir_domain(d)}
     raw_candidate_domains.update(whitelist_non_ir)
@@ -1287,7 +1299,10 @@ def main():
         )
 
     domestic_domains.update(whitelist_non_ir)
-    save_baseline("iran-domains", domestic_domains)
+    if len(domestic_domains) >= 1000:
+        save_baseline("iran-domains", domestic_domains)
+    else:
+        print("  [!] Domestic domain count below safety threshold (1000); skipping baseline overwrite.", flush=True)
 
     pruned_domestic = prune_subdomains(domestic_domains)
     pruned_abroad = prune_subdomains(abroad_domains)
@@ -1295,11 +1310,13 @@ def main():
     export_domain_target("iran-all-domains", pruned_domestic)
     export_domain_target("iran-domains-abroad", pruned_abroad)
 
+    # Include 'ir' TLD in V2Ray/Xray geosite:ir so .ir domains match when using geosite.dat / iran.dat
     with open(V2RAY_GEOSITE_DIR / "ir", "w", encoding="utf-8") as f:
+        f.write("ir\n")
         for d in sorted(pruned_domestic):
             f.write(f"{d}\n")
 
-    # Target: iran-all-domains-lite
+    # Target: iran-all-domains-lite (also strips confirmed foreign-hosted domains)
     ir_lite_raw = fetch_data("https://raw.githubusercontent.com/Chocolate4U/Iran-clash-rules/release/ir-lite.txt", timeout=30)
     lite_domains = set()
     for line in ir_lite_raw.splitlines():
@@ -1307,9 +1324,9 @@ def main():
         if d and not is_ir_domain(d):
             lite_domains.add(d)
 
-    lite_domains.update(manual_custom_domains)
-    lite_domains = (lite_domains - pruned_ads - pruned_threats)
+    lite_domains = (lite_domains - pruned_ads - pruned_threats - abroad_domains)
     lite_domains = {d for d in lite_domains if not is_ir_domain(d)}
+    lite_domains.update(manual_custom_domains)
     lite_domains.update(whitelist_non_ir)
 
     pruned_lite = prune_subdomains(lite_domains if len(lite_domains) > 100 else pruned_domestic)
@@ -1324,11 +1341,27 @@ def main():
     # --------------------------------------------------------------------------
     print("\n[+] 6/9: Partitioning Domestic Domains into Disjoint Modular Sets...", flush=True)
 
-    MEDIA_PATTERNS = re.compile(r"(?:aparat|filimo|namava|filmnet|telewebion|gapfilm|cinematicket|tiwall|tamasha|namasha|antenn|lenz|mayaa|irib|seevid|radio|video|music|tv|vod|stream)")
-    BANKING_PATTERNS = re.compile(r"(?:bank|shaparak|sadad|mellat|melli|tejarat|saderat|pasargad|sb24|blubank|sepah|refah|keshavarzi|maskan|postbank|zarinpal|payping|idpay|jibit|nextpay|vandar|zibal|nobitex|wallex|bitpin|ramzinex|abantether|exir|bourse|seham|tsetmc|codal|emofid|agah|bimeh|azki|qmehr|qmb|qbank)")
-    GOV_PATTERNS = re.compile(r"(?:\.gov\.ir$|\.jud\.ir$|\.police\.ir$|sana\.gov|adliran|my\.gov|mardom|tax\.gov|tamin|post\.ir|dolat\.ir|majlis\.ir|sabteahval|moi\.ir|medu\.ir)")
-    GAMING_PATTERNS = re.compile(r"(?:gameup|parshub|asiagame|vmp|fivem|gamefa|vgmag|zoomg|bazicenter|baziato|csgo|samp|bazi|game)")
-    DOWNLOAD_PATTERNS = re.compile(r"(?:soft98|yasdl|downloadha|p30download|asandl|sarzamindownload|p30world|shahrsakhtafzar|zoomit|digiato|download|mirror|tarfandestan)")
+    MEDIA_PATTERNS = re.compile(
+        r"(?:aparat|filimo|namava|filmnet|telewebion|gapfilm|cinematicket|tiwall|tamasha|namasha|"
+        r"antenn|lenz|mayaa|irib|seevid|radio|video|music|stream|(?:^|[.-])(?:tv|vod)(?:[.-]|$))"
+    )
+    BANKING_PATTERNS = re.compile(
+        r"(?:bank|shaparak|sadad|mellat|melli|tejarat|saderat|pasargad|blubank|sepah|refah|"
+        r"keshavarzi|maskan|postbank|zarinpal|payping|idpay|jibit|nextpay|vandar|zibal|nobitex|"
+        r"wallex|bitpin|ramzinex|abantether|exir|bourse|seham|tsetmc|codal|emofid|agah|bimeh|"
+        r"azki|qmehr|qbank|(?:^|[.-])(?:sb24|qmb)(?:[.-]|$))"
+    )
+    GOV_PATTERNS = re.compile(
+        r"(?:^|[.-])(?:adliran|sana|mygov|mardom|tamin|dolat|majlis|sabteahval|medu|tax|gov)(?:[.-]|$)"
+    )
+    GAMING_PATTERNS = re.compile(
+        r"(?:gameup|parshub|asiagame|fivem|gamefa|vgmag|zoomg|bazicenter|baziato|bazi|game|"
+        r"(?:^|[.-])(?:vmp|csgo|samp)(?:[.-]|$))"
+    )
+    DOWNLOAD_PATTERNS = re.compile(
+        r"(?:soft98|yasdl|downloadha|p30download|asandl|sarzamindownload|p30world|"
+        r"shahrsakhtafzar|zoomit|digiato|download|mirror|tarfandestan)"
+    )
 
     banking_domains = set()
     gov_domains = set()
@@ -1559,7 +1592,8 @@ def main():
         for d in sorted(pruned_domestic):
             f.write(f"DOMAIN-SUFFIX,{d}\n")
         for n in master_all_cidrs:
-            f.write(f"IP-CIDR,{n},no-resolve\n")
+            prefix = "IP-CIDR6" if ":" in n else "IP-CIDR"
+            f.write(f"{prefix},{n},no-resolve\n")
 
     geoip_config = {
         "input": [{"type": "text", "action": "add", "args": {"inputDir": str(V2RAY_GEOIP_DIR.resolve())}}],
