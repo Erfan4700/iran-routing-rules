@@ -38,7 +38,7 @@ jobs:
 
       - name: Install Python Dependencies
         run: |
-          pip install --no-cache-dir tldextract
+          pip install --no-cache-dir tldextract dnspython
 
       - name: Install & Setup Mihomo and Sing-box Cores in Parallel
         run: |
