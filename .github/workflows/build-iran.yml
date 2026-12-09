@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -45,6 +49,7 @@ jobs:
           echo "Fetching and setting up Mihomo and Sing-box in parallel..."
 
           (
+            set -e
             MIHOMO_URL=$(curl -sSL -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
               https://api.github.com/repos/MetaCubeX/mihomo/releases/latest | \
               jq -r '.assets[] | select(.name | test("^mihomo-linux-amd64-compatible-v.*\\.gz$")) | .browser_download_url' | head -n 1)
@@ -66,8 +71,10 @@ jobs:
             chmod +x mihomo
             sudo mv mihomo /usr/local/bin/
           ) &
+          PID1=$!
 
           (
+            set -e
             SINGBOX_URL=$(curl -sSL -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
               https://api.github.com/repos/SagerNet/sing-box/releases/latest | \
               jq -r '.assets[] | select(.name | test("sing-box-.*-linux-amd64\\.tar\\.gz$")) | .browser_download_url' | head -n 1)
@@ -77,8 +84,10 @@ jobs:
             find . -maxdepth 2 -type f -name sing-box -exec chmod +x {} \; -exec sudo mv {} /usr/local/bin/ \;
             rm -f sing-box.tar.gz
           ) &
+          PID2=$!
 
-          wait
+          wait "$PID1"
+          wait "$PID2"
 
           mihomo -v
           sing-box version
@@ -95,21 +104,26 @@ jobs:
           echo "=== Compiling geosite.dat and geoip.dat in parallel ==="
 
           (
+            set -e
             git clone --depth=1 https://github.com/v2fly/domain-list-community.git dlc-builder
             cd dlc-builder
             go run ./ --datapath=../output_text/v2ray_geosite --outputname=geosite.dat --outputdir=../output_mrs/
             cd ..
             cp output_mrs/geosite.dat output_mrs/iran.dat
           ) &
+          PID_DLC=$!
 
           (
+            set -e
             git clone --depth=1 https://github.com/v2fly/geoip.git geoip-builder
             cd geoip-builder
             go run ./ -c ../output_text/v2ray_geoip_config.json
             cd ..
           ) &
+          PID_GEOIP=$!
 
-          wait
+          wait "$PID_DLC"
+          wait "$PID_GEOIP"
 
           echo "=== Cleaning Temporary Builder Cache ==="
           rm -rf dlc-builder geoip-builder output_mrs/v2ray_geoip_config.json output_mrs/.tld_cache
@@ -198,22 +212,30 @@ jobs:
 
           *Integrity Verified: All assets signed with \`sha256sum.txt\`.*"
 
+          git tag -f "$RELEASE_TAG"
+          git push origin "$RELEASE_TAG" --force
+
           if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
-            echo "[-] Deleting old rolling release metadata..."
-            gh release delete "$RELEASE_TAG" --yes --cleanup-tag
+            echo "[+] Updating existing rolling release in-place (zero-downtime)..."
+            gh release upload "$RELEASE_TAG" output_mrs/* --clobber
+            gh release edit "$RELEASE_TAG" \
+              --title "$RELEASE_TITLE" \
+              --notes "$RELEASE_NOTES" \
+              --latest
+
+            gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' | while IFS= read -r asset; do
+              if [ -n "$asset" ] && [ ! -f "output_mrs/$asset" ]; then
+                echo "[-] Removing obsolete asset: $asset"
+                gh release delete-asset "$RELEASE_TAG" "$asset" --yes || true
+              fi
+            done
+          else
+            echo "[+] Creating initial rolling release..."
+            gh release create "$RELEASE_TAG" output_mrs/* \
+              --title "$RELEASE_TITLE" \
+              --notes "$RELEASE_NOTES" \
+              --latest
           fi
-
-          git tag -d "$RELEASE_TAG" 2>/dev/null || true
-          git push origin :refs/tags/"$RELEASE_TAG" 2>/dev/null || true
-
-          git tag "$RELEASE_TAG"
-          git push origin "$RELEASE_TAG"
-
-          echo "[+] Creating clean rolling release..."
-          gh release create "$RELEASE_TAG" output_mrs/* \
-            --title "$RELEASE_TITLE" \
-            --notes "$RELEASE_NOTES" \
-            --latest
 
       - name: Purge jsDelivr CDN Cache (Dynamic All-Clean-Files)
         run: |
