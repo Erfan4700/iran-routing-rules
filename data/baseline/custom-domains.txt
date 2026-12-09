@@ -3,6 +3,8 @@
 # Cleaned: Zero Blocked, Zero International, Zero Whitelist-Duplicates
 # ==============================================================================
 
+web-app.streamwide.lat
+
 # --- Portals, News, Media & Culture ---
 1pezeshk.com
 akaup.com
