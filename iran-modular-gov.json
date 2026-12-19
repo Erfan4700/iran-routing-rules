@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain_suffix": [
+        "agrieng.org",
+        "arayeshi-sana.com",
+        "diba.tax",
+        "factorial.tax",
+        "iri.tax",
+        "omid.tax",
+        "portal-sana.com",
+        "sana-exclusive.com",
+        "sana-mine.com",
+        "snapp.tax",
+        "tamin-eng.com",
+        "tamin-market.com"
+      ]
+    }
+  ]
+}
