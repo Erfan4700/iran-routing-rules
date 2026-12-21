@@ -4,9 +4,9 @@
 
 // --- PROXY & V2RAYNG SUBSCRIPTION ENGINE ---
 const OVERRIDE_SUBSCRIPTION_GROUPS = true; // [Recommended] Cleanly rebuild groups from nodes so v2rayng/converted subs never hijack routing via AUTO
-const ENABLE_AUTO_GROUP = false;           // [Recommended: false] Keep default & switching strictly manual on nodes (set true to append AUTO at the end)
+const ENABLE_AUTO_GROUP = true;           // [Recommended: false] Keep default & switching strictly manual on nodes (set true to append AUTO at the end)
 const ENABLE_REALITY_MLKEM768 = false;     // [Optional] Force support-x25519mlkem768 on REALITY nodes if omitted by links (Required by Xray v26.9.8+)
-const DOWNLOAD_RULESETS_VIA_PROXY = false; // [Optional] Set true to route rule-provider GitHub downloads through defaultProxyGroup instead of DIRECT
+const DOWNLOAD_RULESETS_VIA_PROXY = true; // [Optional] Set true to route rule-provider GitHub downloads through defaultProxyGroup instead of DIRECT
 const USE_JSDELIVR_CDN = false;            // [Optional] Set true to fetch Iran & GeoLite2-ASN rulesets via jsDelivr CDN (@release) if GitHub Releases are throttled
 const GITHUB_MIRROR_PREFIX = "";           // [Optional] Prefix for GitHub URLs if direct GitHub is throttled (e.g. "https://ghfast.top/")
 
@@ -14,9 +14,9 @@ const GITHUB_MIRROR_PREFIX = "";           // [Optional] Prefix for GitHub URLs 
 // Note: Top-level client-managed keys (`mode`, `ipv6`, `unified-delay`) are intentionally left to GUI Client Settings
 // to prevent Discard warnings/conflicts in Clash Verge Rev, Clash Party, and FlClash.
 // Meanwhile, `dns.ipv6` is explicitly guarded below so dirty subscriptions cannot leak `dns.ipv6: true` into Mihomo.
-const ENABLE_DNS_IPV6 = false;             // [Recommended: false] Prevents subscription `dns.ipv6: true` / AAAA leaks with IPv4-only Fake-IP
+const ENABLE_DNS_IPV6 = true;             // [Recommended: false] Prevents subscription `dns.ipv6: true` / AAAA leaks with IPv4-only Fake-IP
 const ENABLE_SAFE_SEARCH = false;          // [Optional] Enforce SafeSearch on Google & Bing
-const ENABLE_QUIC_BLOCK = true;            // [Recommended] Force TCP fallback for foreign/proxy UDP-443 traffic
+const ENABLE_QUIC_BLOCK = false;            // [Recommended] Force TCP fallback for foreign/proxy UDP-443 traffic
 
 // Available Tiers:
 // "light" | "normal" | "pro" | "promini" | "proplus" | "proplusmini" | "ultimate" | "ultimatemini"
@@ -55,7 +55,7 @@ const ENABLE_IRAN_SECURITY = true;         // Iran Phishing, Fake Gateways & Thr
 const ENABLE_IRAN_ADS = true;              // Iran Ads & Trackers
 
 // Set true if an Iranian app breaks due to an Ad/Tracker rule blocking its internal SDK
-const BYPASS_ADBLOCK_FOR_IRAN_APPS = false;
+const BYPASS_ADBLOCK_FOR_IRAN_APPS = true;
 
 // Specific foreign-hosted or sanctioned domains that MUST use Proxy (evaluated BEFORE Iran Direct rules & domestic DNS)
 const SANCTIONED_ABROAD_OVERRIDE = Object.freeze([
