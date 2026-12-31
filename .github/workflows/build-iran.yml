@@ -217,7 +217,18 @@ jobs:
 
           if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
             echo "[+] Updating existing rolling release in-place (zero-downtime)..."
-            gh release upload "$RELEASE_TAG" output_mrs/* --clobber
+            attempt=1
+            max_attempts=3
+            until gh release upload "$RELEASE_TAG" output_mrs/* --clobber; do
+              if [ "$attempt" -ge "$max_attempts" ]; then
+                echo "[!] Release asset upload failed after $max_attempts attempts."
+                exit 1
+              fi
+              delay=$((attempt * 10))
+              echo "[!] Release asset upload failed; retrying in ${delay}s (attempt $((attempt + 1))/$max_attempts)..."
+              sleep "$delay"
+              attempt=$((attempt + 1))
+            done
             gh release edit "$RELEASE_TAG" \
               --title "$RELEASE_TITLE" \
               --notes "$RELEASE_NOTES" \
